@@ -1,0 +1,21 @@
+# OS / editors
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+
+# Локальные секреты и дампы (на всякий случай — в репозитории их быть не должно)
+.env
+.env.*
+*.sql
+*.log
+*.bak
+доступ*
+*.rar
+*.zip
+
+# Тяжёлые исходники вне репозитория
+node_modules/
+frames/
+previews/

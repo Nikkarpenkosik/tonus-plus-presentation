@@ -1,0 +1,1677 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Приложение «Тонус плюс» — интерактивный прототип</title>
+    <base href="./">
+    <meta name="description" content="Интерактивный прототип мобильного приложения фитнес-клуба «Тонус плюс»: расписание и запись, абонементы и оплата, SPA, солярий, клубная карта.">
+    <meta name="theme-color" content="#0a0a0c">
+    <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg?v=1798635764">
+    <link rel="stylesheet" href="../assets/css/theme.css?v=1798642341">
+    <link rel="stylesheet" href="assets/app.css?v=1798648950">
+</head>
+<body class="app-demo">
+
+<!-- SVG-спрайт иконок (те же иконки, что на сайте) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+        <symbol id="ai-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M9 22V12h6v10"/></symbol>
+        <symbol id="ai-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></symbol>
+        <symbol id="ai-card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></symbol>
+        <symbol id="ai-sparkles" viewBox="0 0 24 24"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8Z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9Z"/></symbol>
+        <symbol id="ai-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+        <symbol id="ai-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+        <symbol id="ai-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+        <symbol id="ai-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+        <symbol id="ai-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+        <symbol id="ai-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+        <symbol id="ai-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+        <symbol id="ai-bell" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></symbol>
+        <symbol id="ai-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></symbol>
+        <symbol id="ai-star" viewBox="0 0 24 24"><path d="m12 3 1.9 5.8L20 10l-5.1 3.2L16 19l-4-3-4 3 1.1-5.8L4 10l6.1-1.2Z"/></symbol>
+        <symbol id="ai-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></symbol>
+        <symbol id="ai-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+        <symbol id="ai-steam" viewBox="0 0 24 24"><path d="M8 3c0 2-2 2.5-2 5s2 3 2 5M13 3c0 2-2 2.5-2 5s2 3 2 5M18 3c0 2-2 2.5-2 5s2 3 2 5"/><path d="M3 17h18M5 21h14"/></symbol>
+        <symbol id="ai-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+        <symbol id="ai-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+        <symbol id="ai-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
+        <symbol id="ai-external" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"/></symbol>
+        <symbol id="ai-dumbbell" viewBox="0 0 24 24"><path d="m6.5 6.5 11 11"/><path d="m21 21-1-1"/><path d="m3 3 1 1"/><path d="m18 22 4-4"/><path d="m2 6 4-4"/><path d="m3 10 7-7"/><path d="m14 21 7-7"/></symbol>
+        <symbol id="ai-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    </defs>
+</svg>
+
+<div class="demo-stage">
+    <aside class="demo-info">
+        <a class="demo-brand" href="../index.html" aria-label="Тонус плюс — на сайт клуба">
+            <img src="../assets/img/logo-wide.png?v=1798641399" width="225" height="65" alt="Тонус плюс">
+        </a>
+        <p class="demo-kicker">Интерактивный прототип · iOS и Android</p>
+        <h1 class="demo-title">Мобильное приложение <span>«Тонус плюс»</span></h1>
+        <p class="demo-lead">Тот же характер, что и на сайте: тёмный графит, оранжевые акценты, реальные цены и расписание клуба. Нажимайте на экран телефона — всё работает: записывайтесь на занятия, оформляйте абонементы и смотрите SPA-прайс.</p>
+        <ul class="demo-points">
+            <li><svg class="icon icon--calendar" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span><b>Расписание и запись</b> — 7 дней, реальные тренеры и залы</span></li>
+            <li><svg class="icon icon--card" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg><span><b>Абонементы</b> — 20+ тарифов из официального прайса</span></li>
+            <li><svg class="icon icon--heart" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg><span><b>SPA & Beauty Tonus</b> — массаж, солярий, сауна</span></li>
+            <li><svg class="icon icon--qr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg><span><b>Клубная карта</b> с QR и push-уведомления</span></li>
+        </ul>
+        <div class="demo-actions">
+            <a class="btn btn--primary" href="../index.html">Открыть сайт клуба <svg class="icon icon--arrow-right" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn btn--ghost" href="../index.html#screens">Прайс-лист сайта</a>
+        </div>
+        <p class="demo-note">Демо-режим презентации: заявки сохраняются локально в браузере — это онлайн-демо на GitHub Pages. Реальное приложение клуба — MoBiFitness.</p>
+    </aside>
+
+    <div class="demo-device">
+        <div class="phone-shell">
+            <div class="phone-shell__screen">
+                <div class="app" id="app" data-app>
+                    <div class="app-status" aria-hidden="true">
+                        <span>9:41</span>
+                        <span class="app-status__ic"><i></i><i></i><i></i><i></i><b></b></span>
+                    </div>
+
+                    <header class="app-top">
+                        <a class="app-top__brand" href="#home" data-nav="home" aria-label="Тонус плюс — на главную">
+                            <img src="../assets/img/logo-wide.png?v=1798641399" width="112" height="32" alt="Тонус плюс">
+                        </a>
+                        <button class="app-loc" type="button" data-app-loc aria-label="Сменить локацию">
+                            <i></i><span data-app-loc-label>Гагарина, 36</span><svg class="ai ai--14"><use href="#ai-chevron"/></svg>
+                        </button>
+                    </header>
+
+                    <main class="app-main" data-app-main>
+                        <!-- ================= ГЛАВНАЯ ================= -->
+                        <section class="app-screen is-active" data-screen="home" aria-label="Главная">
+                            <div class="a-hello">
+                                <p class="a-kicker">Добрый день · фитнес-клуб в Гомеле</p>
+                                <h2 class="a-h1">Будьте в <span>Тонусе!</span></h2>
+                            </div>
+
+                            <div class="a-hero-card">
+                                <div class="a-hero-card__glow" aria-hidden="true"></div>
+                                <p class="a-tag">Первое посещение</p>
+                                <h3 class="a-hero-card__title">TEST DRIVE · 20 BYN</h3>
+                                <p class="a-hero-card__text">Тренажёрный зал и вводная тренировка с инструктором в мини-группе.</p>
+                                <button class="a-btn a-btn--primary a-btn--block" type="button" data-app-order data-kind="order" data-title="TEST DRIVE" data-price="20 BYN" data-loc="ул. Гагарина, 36" data-item-id="test-drive">Записаться <svg class="ai ai--16"><use href="#ai-arrow"/></svg></button>
+                            </div>
+
+                            <div class="a-quick">
+                                <button type="button" data-go="schedule"><span class="a-quick__ic"><svg class="ai ai--20"><use href="#ai-calendar"/></svg></span>Расписание</button>
+                                <button type="button" data-go="prices"><span class="a-quick__ic"><svg class="ai ai--20"><use href="#ai-card"/></svg></span>Абонементы</button>
+                                <button type="button" data-go="spa"><span class="a-quick__ic"><svg class="ai ai--20"><use href="#ai-heart"/></svg></span>SPA</button>
+                                <button type="button" data-go="spa" data-spa-filter="solarium"><span class="a-quick__ic"><svg class="ai ai--20"><use href="#ai-sun"/></svg></span>Солярий</button>
+                            </div>
+
+                            <div class="a-sec-head">
+                                <h3>Сегодня в расписании</h3>
+                                <button type="button" class="a-link" data-go="schedule">Все дни <svg class="ai ai--14"><use href="#ai-arrow"/></svg></button>
+                            </div>
+                            <div class="a-list">
+                                                                    <button class="a-class a-class--mini" type="button" data-go="schedule">
+                                        <span class="a-class__time">09:30<small>60 мин</small></span>
+                                        <span class="a-class__body"><b>Йога</b><small>Сергей Буров · Малый зал</small></span>
+                                        <svg class="ai ai--16 a-class__arrow"><use href="#ai-chevron"/></svg>
+                                    </button>
+                                                                    <button class="a-class a-class--mini" type="button" data-go="schedule">
+                                        <span class="a-class__time">18:00<small>55 мин</small></span>
+                                        <span class="a-class__body"><b>Fitness Mix</b><small>Ольга Радкевич · Зал групповых программ</small></span>
+                                        <svg class="ai ai--16 a-class__arrow"><use href="#ai-chevron"/></svg>
+                                    </button>
+                                                                    <button class="a-class a-class--mini" type="button" data-go="schedule">
+                                        <span class="a-class__time">19:00<small>50 мин</small></span>
+                                        <span class="a-class__body"><b>Снижение веса</b><small>Виктория Метлицкая · Зона функционала</small></span>
+                                        <svg class="ai ai--16 a-class__arrow"><use href="#ai-chevron"/></svg>
+                                    </button>
+                                                            </div>
+
+                            <div class="a-sec-head">
+                                <h3>Акции клуба</h3>
+                                <button type="button" class="a-link" data-go="prices">Весь прайс <svg class="ai ai--14"><use href="#ai-arrow"/></svg></button>
+                            </div>
+                            <div class="a-promo-scroll">
+                                <article class="a-promo">
+                                    <span class="a-badge">Хит</span>
+                                    <b>Безлимит-30</b>
+                                    <strong>от 120 BYN</strong>
+                                    <small>30 дней · обе локации</small>
+                                </article>
+                                <article class="a-promo">
+                                    <span class="a-badge">Обед</span>
+                                    <b>FITNESS LUNCH</b>
+                                    <strong>80 BYN</strong>
+                                    <small>10 посещений · будни 12:00–14:00</small>
+                                </article>
+                                <article class="a-promo">
+                                    <span class="a-badge">Студентам</span>
+                                    <b>YOUNG</b>
+                                    <strong>90 BYN</strong>
+                                    <small>10 посещений · вход в любое время</small>
+                                </article>
+                                <article class="a-promo">
+                                    <span class="a-badge">Подарок</span>
+                                    <b>Сертификат</b>
+                                    <strong>на любую сумму</strong>
+                                    <small>фитнес, SPA, солярий, косметология</small>
+                                </article>
+                            </div>
+
+                            <div class="a-sec-head">
+                                <h3>Тренеры клуба</h3>
+                                <span class="a-count">13 специалистов</span>
+                            </div>
+                            <div class="a-trainers-scroll">
+                                                                    <article class="a-trainer">
+                                        <img src="../assets/img/trainers/sheibut-dmitry.jpg" width="132" height="176" loading="lazy" alt="Дмитрий Шейбут">
+                                        <b>Дмитрий Шейбут</b>
+                                        <span>Старший инструктор тренажёрного зала </span>
+                                    </article>
+                                                                    <article class="a-trainer">
+                                        <img src="../assets/img/trainers/pronina-zhanna.jpg" width="132" height="176" loading="lazy" alt="Жанна Пронина">
+                                        <b>Жанна Пронина</b>
+                                        <span>Инструктор тренажёрного зала </span>
+                                    </article>
+                                                                    <article class="a-trainer">
+                                        <img src="../assets/img/trainers/nesterovich-anastasiya.jpg" width="132" height="176" loading="lazy" alt="Анастасия Нестерович">
+                                        <b>Анастасия Нестерович</b>
+                                        <span>Персональный тренер</span>
+                                    </article>
+                                                                    <article class="a-trainer">
+                                        <img src="../assets/img/trainers/novikov-vyacheslav.jpg" width="132" height="176" loading="lazy" alt="Вячеслав Новиков">
+                                        <b>Вячеслав Новиков</b>
+                                        <span>Персональный тренер</span>
+                                    </article>
+                                                                    <article class="a-trainer">
+                                        <img src="../assets/img/trainers/chaikova-tatyana.jpg" width="132" height="176" loading="lazy" alt="Татьяна Чайкова">
+                                        <b>Татьяна Чайкова</b>
+                                        <span>Инструктор групповых программ </span>
+                                    </article>
+                                                                    <article class="a-trainer">
+                                        <img src="../assets/img/trainers/voytyushko-yana.jpg" width="132" height="176" loading="lazy" alt="Яна Войтюшко">
+                                        <b>Яна Войтюшко</b>
+                                        <span>Инструктор групповых программ</span>
+                                    </article>
+                                                            </div>
+
+                            <div class="a-loc-card">
+                                <p class="a-tag">Две локации в Гомеле</p>
+                                <div class="a-loc-row">
+                                    <svg class="ai ai--18"><use href="#ai-pin"/></svg>
+                                    <div><b>ул. Гагарина, 36</b><span>многофункциональный клуб · SPA · сауна · солярий</span></div>
+                                </div>
+                                <div class="a-loc-row">
+                                    <svg class="ai ai--18"><use href="#ai-pin"/></svg>
+                                    <div><b>пр. Октября, 41</b><span>тренажёрный зал NEW GYM</span></div>
+                                </div>
+                                <p class="a-loc-note"><svg class="ai ai--14"><use href="#ai-clock"/></svg> Ежедневно 09:00–22:00 · <a href="tel:+375291110904">+375 (29) 111-09-04</a></p>
+                            </div>
+                        </section>
+
+                        <!-- ================= РАСПИСАНИЕ ================= -->
+                        <section class="app-screen" data-screen="schedule" aria-label="Расписание">
+                            <div class="a-head">
+                                <h2 class="a-h2">Расписание</h2>
+                                <p class="a-sub">ул. Гагарина, 36 · групповые программы</p>
+                            </div>
+                            <div class="a-week" role="tablist" aria-label="День недели" data-app-week>
+                                                                    <button type="button" role="tab" class="" data-day="1" aria-selected="false">
+                                        Пн                                                                            </button>
+                                                                    <button type="button" role="tab" class="" data-day="2" aria-selected="false">
+                                        Вт                                                                            </button>
+                                                                    <button type="button" role="tab" class="" data-day="3" aria-selected="false">
+                                        Ср                                                                            </button>
+                                                                    <button type="button" role="tab" class="is-active" data-day="4" aria-selected="true">
+                                        Чт                                        <i></i>                                    </button>
+                                                                    <button type="button" role="tab" class="" data-day="5" aria-selected="false">
+                                        Пт                                                                            </button>
+                                                                    <button type="button" role="tab" class="" data-day="6" aria-selected="false">
+                                        Сб                                                                            </button>
+                                                                    <button type="button" role="tab" class="" data-day="7" aria-selected="false">
+                                        Вс                                                                            </button>
+                                                            </div>
+                            <p class="a-daylabel"><b data-app-day-name>Четверг</b><span data-app-day-count>4 занятия</span></p>
+
+                                                            <div class="a-day" data-day-panel="1" hidden>
+                                                                                                                    <article class="a-class"
+                                                 data-book-key="1-09:00-Йога"
+                                                 data-title="Йога"
+                                                 data-day="1"
+                                                 data-day-name="Понедельник"
+                                                 data-day-short="Пн"
+                                                 data-time="09:00"
+                                                 data-trainer="Сергей Буров"
+                                                 data-hall="Зал групповых программ"
+                                                 data-duration="60"
+                                                 data-level="Для всех"
+                                                 data-price="Разовое посещение — 20 BYN или по абонементу"
+                                                 data-loc="ул. Гагарина, 36">
+                                            <div class="a-class__time">09:00<span>60 мин</span></div>
+                                            <div class="a-class__body">
+                                                <b>Йога</b>
+                                                <span>Сергей Буров · Зал групповых программ</span>
+                                                <i>Для всех</i>
+                                            </div>
+                                            <button class="a-class__btn" type="button" data-book-class>Записаться</button>
+                                        </article>
+                                                                                                                    <article class="a-class"
+                                                 data-book-key="1-10:15-Pilates"
+                                                 data-title="Pilates"
+                                                 data-day="1"
+                                                 data-day-name="Понедельник"
+                                                 data-day-short="Пн"
+                                                 data-time="10:15"
+                                                 data-trainer="Ольга Палей"
+                                                 data-hall="Малый зал"
+                                                 data-duration="55"
+                                                 data-level="Для всех"
+                                                 data-price="Разовое посещение — 20 BYN или по абонементу"
+                                                 data-loc="ул. Гагарина, 36">
+                                            <div class="a-class__time">10:15<span>55 мин</span></div>
+                                            <div class="a-class__body">
+                                                <b>Pilates</b>
+                                                <span>Ольга Палей · Малый зал</span>
+                                                <i>Для всех</i>
+                                            </div>
+                                            <button class="a-class__btn" type="button" data-book-class>Записаться</button>
+                                        </article>
+                                                                                                                    <article class="a-class"
+                                                 data-book-key="1-18:00-Step"
+                                                 data-title="Step"
+                                                 data-day="1"
+                                                 data-day-name="Понедельник"
+                                                 data-day-short="Пн"
+                                                 data-time="18:00"
+                                                 data-trainer="Анна Политыка"
+                                                 data-hall="Зал групповых программ"
+                                                 data-duration="55"
+                                                 data-level="Средний"
+                                                 data-price="Разовое посещение — 20 BYN или по абонементу"
+                                                 data-loc="ул. Гагарина, 36">
+                                            <div class="a-class__time">18:00<span>55 мин</span></div>
+                                            <div class="a-class__body">
+                                                <b>Step</b>
+                                                <span>Анна Политыка · Зал групповых программ</span>
+                                                <i>Средний</i>
+                                            </div>
+                                            <button class="a-class__btn" type="button" data-book-class>Записаться</button>
+                                        </article>
+                                                                                                                    <article class="a-class"
+                                                 data-book-key="1-19:00-Jumping"
+                                                 data-title="Jumping"
+                                                 data-day="1"
+                                                 data-day-name="Понедельник"
+                                                 data-day-short="Пн"
+                                                 data-time="19:00"
+                                                 data-trainer="Яна Войтюшко"
+                                                 data-hall="Зал групповых программ"
+                                                 data-duration="45"
+                                                 data-level="Высокий"
+                                                 data-price="Разовое посещение — 20 BYN или по абонементу"
+                                                 data-loc="ул. Гагарина, 36">
+                                            <div class="a-class__time">19:00<span>45 мин</span></div>
+                                            <div class="a-class__body">
+                                                <b>Jumping</b>
+                                                <span>Яна Войтюшко · Зал групповых программ</span>
+                                                <i>Высокий</i>
+                                            </div>
+                                            <button class="a-class__btn" type="button" data-book-class>Записаться</button>
+                                        </article>
+                                                                                                                    <article class="a-class"
+                                                 data-book-key="1-20:00-Stretching"
+                                                 data-title="Stretching"
+                                                 data-day="1"
+                                                 data-day-name="Понедельник"
+                                                 data-day-short="Пн"
+                                                 data-time="20:00"
+                                                 data-trainer="Ольга Палей"
+                                                 data-hall="Малый зал"
+                                                 data-duration="45"
+                                                 data-level="Для всех"
+                                                 data-price="Разовое посещение — 20 BYN или по абонементу"
+                                                 data-loc="ул. Гагарина, 36">
+                                            <div class="a-class__time">20:00<span>45 мин</span></div>
+                                            <div class="a-class__body">
+                                                <b>Stretching</b>
+                                                <span>Ольга Палей · Малый зал</span>
+                                                <i>Для всех</i>
+                                            </div>
+                                            <button class="a-class__btn" type="button" data-book-class>Записаться</button>
+                                        </article>
+                                                                    </div>
+                                                            <div class="a-day" data-day-panel="2" hidden>
+                                                                                                                    <article class="a-class"
+                                                 data-book-key="2-09:30-Fitness Mix"
+                                                 data-title="Fitness Mix"
+                                                 data-day="2"
+                                                 data-day-name="Вторник"
+                                                 data-day-short="Вт"
+                                                 data-time="09:30"
+                                                 data-trainer="Ольга Радкевич"
+                                                 data-hall="Зал групповых программ"
+                                                 data-duration="55"
+                                                 data-level="Для всех"
+                                                 data-price="Разовое посещение — 20 BYN или по абонементу"
+                                                 data-loc="ул. Гагарина, 36">
+                                            <div class="a-class__time">09:30<span>55 мин</span></div>
+                                            <div class="a-class__body">
+                                                <b>Fitness Mix</b>
+                                                <span>Ольга Радкевич · Зал групповых программ</span>
+                                                <i>Для всех</i>
+                                            </div>
+                                            <button class="a-class__btn" type="button" data-book-class>Записаться</button>
+                                        </article>
+                                                                                                                    <article class="a-class"
+                                                 data-book-key="2-18:00-Силовой тренинг"
+                                                 data-title="Силовой тренинг"
+                                                 data-day="2"
+                                                 data-day-name="Вторник"
+                                                 data-day-short="Вт"
+                                                 data-time="18:00"
+                                                 data-trainer="Анна Политыка"
+                                                 data-hall="Зал групповых программ"
+                                                 data-duration="55"
+                                                 data-level="Средний"
+                                                 data-price="Разовое посещение — 20 BYN или по абонементу"
+                                                 data-loc="ул. Гагарина, 36">
+                                            <div class="a-class__time">18:00<span>55 мин</span></div>
+                                            <div class="a-class__body">
+                                                <b>Силовой тренинг</b>
+                                                <span>Анна Политыка · Зал групповых программ</span>
+                                                <i>Средний</i>
+                                            </div>
+                                            <button class="a-class__btn" type="button" data-book-class>Записаться</button>
+                                        </article>
+                                                                                                                    <article class="a-class"
+                                                 data-book-key="2-19:00-Pilates"
+                                                 data-title="Pilates"
+                                                 data-day="2"
+                                                 data-day-name="Вторник"
+                                                 data-day-short="Вт"
+                                                 data-time="19:00"
+                                                 data-trainer="Ольга Палей"
+                                                 data-hall="Малый зал"
+                                                 data-duration="55"
+                                                 data-level="Для всех"
+                                                 data-price="Разовое посещение — 20 BYN или по абонементу"
+                                                 data-loc="ул. Гагарина, 36">
+                                            <div class="a-class__time">19:00<span>55 мин</span></div>
+                                            <div class="a-class__body">
+                                                <b>Pilates</b>
+                                                <span>Ольга Палей · Малый зал</span>
+                                                <i>Для всех</i>
+                                            </div>
+                                            <button class="a-class__btn" type="button" data-book-class>Записаться</button>
+                                        </article>
+                                                                                                                    <article class="a-class"
+                                                 data-book-key="2-20:00-TRX"
+                                                 data-title="TRX"
+                                                 data-day="2"
+                                                 data-day-name="Вторник"
+                                                 data-day-short="Вт"
+                                                 data-time="20:00"
+                                                 data-trainer="Татьяна Чайкова"
+                                                 data-hall="Зона функционала"
+                                                 data-duration="45"
+                                                 data-level="Средний"
+                                                 data-price="Разовое посещение — 20 BYN или по абонементу"
+                                                 data-loc="ул. Гагарина, 36">
+                                            <div class="a-class__time">20:00<span>45 мин</span></div>
+                                            <div class="a-class__body">
+                                                <b>TRX</b>
+                                                <span>Татьяна Чайкова · Зона функционала</span>
+                                                <i>Средний</i>
+                                            </div>
+                                            <button class="a-class__btn" type="button" data-book-class>Записаться</button>
+                                        </article>
+                                                                    </div>
+                                                            <div class="a-day" data-day-panel="3" hidden>
+                                                                                                                    <article class="a-class"
+                                                 data-book-key="3-09:00-Йога"
+                                                 data-title="Йога"
+                                                 data-day="3"
+                                                 data-day-name="Среда"
+                                                 data-day-short="Ср"
+                                                 data-time="09:00"
+                                                 data-trainer="Ольга Бурова"
+                                                 data-hall="Малый зал"
+                                                 data-duration="60"
+                                                 data-level="Для всех"
+                                                 data-price="Разовое посещение — 20 BYN или по абонементу"
+                                                 data-loc="ул. Гагарина, 36">
+                                            <div class="a-class__time">09:00<span>60 мин</span></div>
+                                            <div class="a-class__body">
+                                                <b>Йога</b>
+                                                <span>Ольга Бурова · Малый зал</span>
+                                                <i>Для всех</i>
+                                            </div>
+                                            <button class="a-class__btn" type="button" data-book-class>Записаться</button>
+                                        </article>
+                                                                                                                    <article class="a-class"
+                                                 data-book-key="3-10:15-Stretching"
+                                                 data-title="Stretching"
+                                                 data-day="3"
+                                                 data-day-name="Среда"
+                                                 data-day-short="Ср"
+                                                 data-time="10:15"
+                                                 data-trainer="Ольга Палей"
+                                                 data-hall="Малый зал"
+                                                 data-duration="45"
+                                                 data-level="Для всех"
+                                                 data-price="Разовое посещение — 20 BYN или по абонементу"
+                                                 data-loc="ул. Гагарина, 36">
+                                            <div class="a-class__time">10:15<span>45 мин</span></div>
+                                            <div class="a-class__body">
+                                                <b>Stretching</b>
+                                                <span>Ольга Палей · Малый зал</span>
+                                                <i>Для всех</i>
+                                            </div>
+                                            <button class="a-class__btn" type="button" data-book-class>Записаться</button>
+                                        </article>
+                                                                                                                    <article class="a-class"
+                                                 data-book-key="3-18:00-Jumping"
+                                                 data-title="Jumping"
+                                                 data-day="3"
+                                                 data-day-name="Среда"
+                                                 data-day-short="Ср"
+                                                 data-time="18:00"
+                                                 data-trainer="Яна Войтюшко"
+                                                 data-hall="Зал групповых программ"
+                                                 data-duration="45"
+                                                 data-level="Высокий"
+                                                 data-price="Разовое посещение — 20 BYN или по абонементу"
+                                                 data-loc="ул. Гагарина, 36">
+                                            <div class="a-class__time">18:00<span>45 мин</span></div>
+                                            <div class="a-class__body">
+                                                <b>Jumping</b>
+                                                <span>Яна Войтюшко · Зал групповых программ</span>
+                                                <i>Высокий</i>
+                                            </div>
+                                            <button class="a-class__btn" type="button" data-book-class>Записаться</button>
+                                        </article>
+                                                                                                                    <article class="a-class"
+                                                 data-book-key="3-19:00-Силовой тренинг"
+                                                 data-title="Силовой тренинг"
+                                                 data-day="3"
+                                                 data-day-name="Среда"
+                                                 data-day-short="Ср"
+                                                 data-time="19:00"
+                                                 data-trainer="Татьяна Чайкова"
+                                                 data-hall="Зал групповых программ"
+                                                 data-duration="55"
+                                                 data-level="Средний"
+                                                 data-price="Разовое посещение — 20 BYN или по абонементу"
+                                                 data-loc="ул. Гагарина, 36">
+                                            <div class="a-class__time">19:00<span>55 мин</span></div>
+                                            <div class="a-class__body">
+                                                <b>Силовой тренинг</b>
+                                                <span>Татьяна Чайкова · Зал групповых программ</span>
+                                                <i>Средний</i>
+                                            </div>
+                                            <button class="a-class__btn" type="button" data-book-class>Записаться</button>
+                                        </article>
+                                                                                                                    <article class="a-class"
+                                                 data-book-key="3-20:00-Pilates"
+                                                 data-title="Pilates"
+                                                 data-day="3"
+                                                 data-day-name="Среда"
+                                                 data-day-short="Ср"
+                                                 data-time="20:00"
+                                                 data-trainer="Анна Политыка"
+                                                 data-hall="Малый зал"
+                                                 data-duration="55"
+                                                 data-level="Для всех"
+                                                 data-price="Разовое посещение — 20 BYN или по абонементу"
+                                                 data-loc="ул. Гагарина, 36">
+                                            <div class="a-class__time">20:00<span>55 мин</span></div>
+                                            <div class="a-class__body">
+                                                <b>Pilates</b>
+                                                <span>Анна Политыка · Малый зал</span>
+                                                <i>Для всех</i>
+                                            </div>
+                                            <button class="a-class__btn" type="button" data-book-class>Записаться</button>
+                                        </article>
+                                                                    </div>
+                                                            <div class="a-day" data-day-panel="4" >
+                                                                                                                    <article class="a-class"
+                                                 data-book-key="4-09:30-Йога"
+                                                 data-title="Йога"
+                                                 data-day="4"
+                                                 data-day-name="Четверг"
+                                                 data-day-short="Чт"
+                                                 data-time="09:30"
+                                                 data-trainer="Сергей Буров"
+                                                 data-hall="Малый зал"
+                                                 data-duration="60"
+                                                 data-level="Для всех"
+                                                 data-price="Разовое посещение — 20 BYN или по абонементу"
+                                                 data-loc="ул. Гагарина, 36">
+                                            <div class="a-class__time">09:30<span>60 мин</span></div>
+                                            <div class="a-class__body">
+                                                <b>Йога</b>
+                                                <span>Сергей Буров · Малый зал</span>
+                                                <i>Для всех</i>
+                                            </div>
+                                            <button class="a-class__btn" type="button" data-book-class>Записаться</button>
+                                        </article>
+                                                                                                                    <article class="a-class"
+                                                 data-book-key="4-18:00-Fitness Mix"
+                                                 data-title="Fitness Mix"
+                                                 data-day="4"
+                                                 data-day-name="Четверг"
+                                                 data-day-short="Чт"
+                                                 data-time="18:00"
+                                                 data-trainer="Ольга Радкевич"
+                                                 data-hall="Зал групповых программ"
+                                                 data-duration="55"
+                                                 data-level="Для всех"
+                                                 data-price="Разовое посещение — 20 BYN или по абонементу"
+                                                 data-loc="ул. Гагарина, 36">
+                                            <div class="a-class__time">18:00<span>55 мин</span></div>
+                                            <div class="a-class__body">
+                                                <b>Fitness Mix</b>
+                                                <span>Ольга Радкевич · Зал групповых программ</span>
+                                                <i>Для всех</i>
+                                            </div>
+                                            <button class="a-class__btn" type="button" data-book-class>Записаться</button>
+                                        </article>
+                                                                                                                    <article class="a-class"
+                                                 data-book-key="4-19:00-Снижение веса"
+                                                 data-title="Снижение веса"
+                                                 data-day="4"
+                                                 data-day-name="Четверг"
+                                                 data-day-short="Чт"
+                                                 data-time="19:00"
+                                                 data-trainer="Виктория Метлицкая"
+                                                 data-hall="Зона функционала"
+                                                 data-duration="50"
+                                                 data-level="Средний"
+                                                 data-price="Разовое посещение — 20 BYN или по абонементу"
+                                                 data-loc="ул. Гагарина, 36">
+                                            <div class="a-class__time">19:00<span>50 мин</span></div>
+                                            <div class="a-class__body">
+                                                <b>Снижение веса</b>
+                                                <span>Виктория Метлицкая · Зона функционала</span>
+                                                <i>Средний</i>
+                                            </div>
+                                            <button class="a-class__btn" type="button" data-book-class>Записаться</button>
+                                        </article>
+                                                                                                                    <article class="a-class"
+                                                 data-book-key="4-20:00-Step"
+                                                 data-title="Step"
+                                                 data-day="4"
+                                                 data-day-name="Четверг"
+                                                 data-day-short="Чт"
+                                                 data-time="20:00"
+                                                 data-trainer="Анна Политыка"
+                                                 data-hall="Зал групповых программ"
+                                                 data-duration="55"
+                                                 data-level="Средний"
+                                                 data-price="Разовое посещение — 20 BYN или по абонементу"
+                                                 data-loc="ул. Гагарина, 36">
+                                            <div class="a-class__time">20:00<span>55 мин</span></div>
+                                            <div class="a-class__body">
+                                                <b>Step</b>
+                                                <span>Анна Политыка · Зал групповых программ</span>
+                                                <i>Средний</i>
+                                            </div>
+                                            <button class="a-class__btn" type="button" data-book-class>Записаться</button>
+                                        </article>
+                                                                    </div>
+                                                            <div class="a-day" data-day-panel="5" hidden>
+                                                                                                                    <article class="a-class"
+                                                 data-book-key="5-09:00-Pilates"
+                                                 data-title="Pilates"
+                                                 data-day="5"
+                                                 data-day-name="Пятница"
+                                                 data-day-short="Пт"
+                                                 data-time="09:00"
+                                                 data-trainer="Ольга Палей"
+                                                 data-hall="Малый зал"
+                                                 data-duration="55"
+                                                 data-level="Для всех"
+                                                 data-price="Разовое посещение — 20 BYN или по абонементу"
+                                                 data-loc="ул. Гагарина, 36">
+                                            <div class="a-class__time">09:00<span>55 мин</span></div>
+                                            <div class="a-class__body">
+                                                <b>Pilates</b>
+                                                <span>Ольга Палей · Малый зал</span>
+                                                <i>Для всех</i>
+                                            </div>
+                                            <button class="a-class__btn" type="button" data-book-class>Записаться</button>
+                                        </article>
+                                                                                                                    <article class="a-class"
+                                                 data-book-key="5-10:15-Йога"
+                                                 data-title="Йога"
+                                                 data-day="5"
+                                                 data-day-name="Пятница"
+                                                 data-day-short="Пт"
+                                                 data-time="10:15"
+                                                 data-trainer="Ольга Бурова"
+                                                 data-hall="Малый зал"
+                                                 data-duration="60"
+                                                 data-level="Для всех"
+                                                 data-price="Разовое посещение — 20 BYN или по абонементу"
+                                                 data-loc="ул. Гагарина, 36">
+                                            <div class="a-class__time">10:15<span>60 мин</span></div>
+                                            <div class="a-class__body">
+                                                <b>Йога</b>
+                                                <span>Ольга Бурова · Малый зал</span>
+                                                <i>Для всех</i>
+                                            </div>
+                                            <button class="a-class__btn" type="button" data-book-class>Записаться</button>
+                                        </article>
+                                                                                                                    <article class="a-class"
+                                                 data-book-key="5-18:00-TRX"
+                                                 data-title="TRX"
+                                                 data-day="5"
+                                                 data-day-name="Пятница"
+                                                 data-day-short="Пт"
+                                                 data-time="18:00"
+                                                 data-trainer="Татьяна Чайкова"
+                                                 data-hall="Зона функционала"
+                                                 data-duration="45"
+                                                 data-level="Средний"
+                                                 data-price="Разовое посещение — 20 BYN или по абонементу"
+                                                 data-loc="ул. Гагарина, 36">
+                                            <div class="a-class__time">18:00<span>45 мин</span></div>
+                                            <div class="a-class__body">
+                                                <b>TRX</b>
+                                                <span>Татьяна Чайкова · Зона функционала</span>
+                                                <i>Средний</i>
+                                            </div>
+                                            <button class="a-class__btn" type="button" data-book-class>Записаться</button>
+                                        </article>
+                                                                                                                    <article class="a-class"
+                                                 data-book-key="5-19:00-Jumping"
+                                                 data-title="Jumping"
+                                                 data-day="5"
+                                                 data-day-name="Пятница"
+                                                 data-day-short="Пт"
+                                                 data-time="19:00"
+                                                 data-trainer="Яна Войтюшко"
+                                                 data-hall="Зал групповых программ"
+                                                 data-duration="45"
+                                                 data-level="Высокий"
+                                                 data-price="Разовое посещение — 20 BYN или по абонементу"
+                                                 data-loc="ул. Гагарина, 36">
+                                            <div class="a-class__time">19:00<span>45 мин</span></div>
+                                            <div class="a-class__body">
+                                                <b>Jumping</b>
+                                                <span>Яна Войтюшко · Зал групповых программ</span>
+                                                <i>Высокий</i>
+                                            </div>
+                                            <button class="a-class__btn" type="button" data-book-class>Записаться</button>
+                                        </article>
+                                                                                                                    <article class="a-class"
+                                                 data-book-key="5-20:00-Stretching"
+                                                 data-title="Stretching"
+                                                 data-day="5"
+                                                 data-day-name="Пятница"
+                                                 data-day-short="Пт"
+                                                 data-time="20:00"
+                                                 data-trainer="Яна Войтюшко"
+                                                 data-hall="Малый зал"
+                                                 data-duration="45"
+                                                 data-level="Для всех"
+                                                 data-price="Разовое посещение — 20 BYN или по абонементу"
+                                                 data-loc="ул. Гагарина, 36">
+                                            <div class="a-class__time">20:00<span>45 мин</span></div>
+                                            <div class="a-class__body">
+                                                <b>Stretching</b>
+                                                <span>Яна Войтюшко · Малый зал</span>
+                                                <i>Для всех</i>
+                                            </div>
+                                            <button class="a-class__btn" type="button" data-book-class>Записаться</button>
+                                        </article>
+                                                                    </div>
+                                                            <div class="a-day" data-day-panel="6" hidden>
+                                                                                                                    <article class="a-class"
+                                                 data-book-key="6-10:00-Йога"
+                                                 data-title="Йога"
+                                                 data-day="6"
+                                                 data-day-name="Суббота"
+                                                 data-day-short="Сб"
+                                                 data-time="10:00"
+                                                 data-trainer="Сергей Буров"
+                                                 data-hall="Малый зал"
+                                                 data-duration="75"
+                                                 data-level="Для всех"
+                                                 data-price="Разовое посещение — 20 BYN или по абонементу"
+                                                 data-loc="ул. Гагарина, 36">
+                                            <div class="a-class__time">10:00<span>75 мин</span></div>
+                                            <div class="a-class__body">
+                                                <b>Йога</b>
+                                                <span>Сергей Буров · Малый зал</span>
+                                                <i>Для всех</i>
+                                            </div>
+                                            <button class="a-class__btn" type="button" data-book-class>Записаться</button>
+                                        </article>
+                                                                                                                    <article class="a-class"
+                                                 data-book-key="6-11:30-Pilates"
+                                                 data-title="Pilates"
+                                                 data-day="6"
+                                                 data-day-name="Суббота"
+                                                 data-day-short="Сб"
+                                                 data-time="11:30"
+                                                 data-trainer="Анна Политыка"
+                                                 data-hall="Малый зал"
+                                                 data-duration="55"
+                                                 data-level="Для всех"
+                                                 data-price="Разовое посещение — 20 BYN или по абонементу"
+                                                 data-loc="ул. Гагарина, 36">
+                                            <div class="a-class__time">11:30<span>55 мин</span></div>
+                                            <div class="a-class__body">
+                                                <b>Pilates</b>
+                                                <span>Анна Политыка · Малый зал</span>
+                                                <i>Для всех</i>
+                                            </div>
+                                            <button class="a-class__btn" type="button" data-book-class>Записаться</button>
+                                        </article>
+                                                                                                                    <article class="a-class"
+                                                 data-book-key="6-12:30-Fitness Mix"
+                                                 data-title="Fitness Mix"
+                                                 data-day="6"
+                                                 data-day-name="Суббота"
+                                                 data-day-short="Сб"
+                                                 data-time="12:30"
+                                                 data-trainer="Ольга Радкевич"
+                                                 data-hall="Зал групповых программ"
+                                                 data-duration="55"
+                                                 data-level="Для всех"
+                                                 data-price="Разовое посещение — 20 BYN или по абонементу"
+                                                 data-loc="ул. Гагарина, 36">
+                                            <div class="a-class__time">12:30<span>55 мин</span></div>
+                                            <div class="a-class__body">
+                                                <b>Fitness Mix</b>
+                                                <span>Ольга Радкевич · Зал групповых программ</span>
+                                                <i>Для всех</i>
+                                            </div>
+                                            <button class="a-class__btn" type="button" data-book-class>Записаться</button>
+                                        </article>
+                                                                    </div>
+                                                            <div class="a-day" data-day-panel="7" hidden>
+                                                                                                                    <article class="a-class"
+                                                 data-book-key="7-10:00-Stretching"
+                                                 data-title="Stretching"
+                                                 data-day="7"
+                                                 data-day-name="Воскресенье"
+                                                 data-day-short="Вс"
+                                                 data-time="10:00"
+                                                 data-trainer="Ольга Палей"
+                                                 data-hall="Малый зал"
+                                                 data-duration="45"
+                                                 data-level="Для всех"
+                                                 data-price="Разовое посещение — 20 BYN или по абонементу"
+                                                 data-loc="ул. Гагарина, 36">
+                                            <div class="a-class__time">10:00<span>45 мин</span></div>
+                                            <div class="a-class__body">
+                                                <b>Stretching</b>
+                                                <span>Ольга Палей · Малый зал</span>
+                                                <i>Для всех</i>
+                                            </div>
+                                            <button class="a-class__btn" type="button" data-book-class>Записаться</button>
+                                        </article>
+                                                                                                                    <article class="a-class"
+                                                 data-book-key="7-11:30-Йога"
+                                                 data-title="Йога"
+                                                 data-day="7"
+                                                 data-day-name="Воскресенье"
+                                                 data-day-short="Вс"
+                                                 data-time="11:30"
+                                                 data-trainer="Ольга Бурова"
+                                                 data-hall="Малый зал"
+                                                 data-duration="60"
+                                                 data-level="Для всех"
+                                                 data-price="Разовое посещение — 20 BYN или по абонементу"
+                                                 data-loc="ул. Гагарина, 36">
+                                            <div class="a-class__time">11:30<span>60 мин</span></div>
+                                            <div class="a-class__body">
+                                                <b>Йога</b>
+                                                <span>Ольга Бурова · Малый зал</span>
+                                                <i>Для всех</i>
+                                            </div>
+                                            <button class="a-class__btn" type="button" data-book-class>Записаться</button>
+                                        </article>
+                                                                                                                    <article class="a-class"
+                                                 data-book-key="7-12:30-Снижение веса"
+                                                 data-title="Снижение веса"
+                                                 data-day="7"
+                                                 data-day-name="Воскресенье"
+                                                 data-day-short="Вс"
+                                                 data-time="12:30"
+                                                 data-trainer="Виктория Метлицкая"
+                                                 data-hall="Зона функционала"
+                                                 data-duration="50"
+                                                 data-level="Средний"
+                                                 data-price="Разовое посещение — 20 BYN или по абонементу"
+                                                 data-loc="ул. Гагарина, 36">
+                                            <div class="a-class__time">12:30<span>50 мин</span></div>
+                                            <div class="a-class__body">
+                                                <b>Снижение веса</b>
+                                                <span>Виктория Метлицкая · Зона функционала</span>
+                                                <i>Средний</i>
+                                            </div>
+                                            <button class="a-class__btn" type="button" data-book-class>Записаться</button>
+                                        </article>
+                                                                    </div>
+                                                        <p class="a-note">Демо-расписание для презентации: направления и тренеры реальные. Актуальное расписание — в приложении MoBiFitness и у администраторов клуба.</p>
+                        </section>
+
+                        <!-- ================= АБОНЕМЕНТЫ ================= -->
+                        <section class="app-screen" data-screen="prices" aria-label="Абонементы и цены">
+                            <div class="a-head">
+                                <h2 class="a-h2">Абонементы</h2>
+                                <p class="a-sub">Официальный прайс клуба · цены в BYN</p>
+                            </div>
+                            <div class="a-seg" role="tablist" aria-label="Локация" data-app-seg>
+                                <button type="button" class="is-active" data-price-loc="all" aria-selected="true">Любая локация</button>
+                                <button type="button" data-price-loc="oct" aria-selected="false">пр. Октября, 41</button>
+                            </div>
+                            <div class="a-chips" data-app-chips>
+                                <button type="button" class="is-active" data-price-group="all">Все</button>
+                                <button type="button" data-price-group="visits">Пакеты</button>
+                                <button type="button" data-price-group="unlim">Безлимит</button>
+                                <button type="button" data-price-group="spec">Акции</button>
+                                <button type="button" data-price-group="extra">Услуги</button>
+                            </div>
+                            <div class="a-cards" data-app-price-list>
+                                                                                                        <article class="a-price is-featured" data-group="visits">
+                                        <div class="a-price__top">
+                                            <span class="a-badge a-badge--hot">Первое посещение</span>                                            <h3>TEST DRIVE</h3>
+                                        </div>
+                                        <p class="a-price__desc">Первое посещение клуба: тренажёрный зал и вводная тренировка с инструктором в составе мини-группы.</p>
+                                        <div class="a-price__rows">
+                                                                                            <div><span>Цена</span><b>20 <small>BYN</small></b></div>
+                                                                                    </div>
+                                        <div class="a-price__foot">
+                                            <span class="a-chips-meta">
+                                                                                                                                            </span>
+                                            <button class="a-btn a-btn--primary a-btn--sm" type="button" data-app-order data-kind="order" data-title="TEST DRIVE" data-price="20 BYN" data-loc="ул. Гагарина, 36" data-item-id="test-drive">Оформить</button>
+                                        </div>
+                                    </article>
+                                                                                                        <article class="a-price" data-group="visits">
+                                        <div class="a-price__top">
+                                                                                        <h3>Разовое посещение</h3>
+                                        </div>
+                                        <p class="a-price__desc">Тренажёрный зал и/или одно групповое занятие по расписанию.</p>
+                                        <div class="a-price__rows">
+                                                                                            <div><span>Цена</span><b>20 <small>BYN</small></b></div>
+                                                                                    </div>
+                                        <div class="a-price__foot">
+                                            <span class="a-chips-meta">
+                                                                                                                                            </span>
+                                            <button class="a-btn a-btn--primary a-btn--sm" type="button" data-app-order data-kind="order" data-title="Разовое посещение" data-price="20 BYN" data-loc="ул. Гагарина, 36" data-item-id="single">Оформить</button>
+                                        </div>
+                                    </article>
+                                                                                                        <article class="a-price" data-group="visits">
+                                        <div class="a-price__top">
+                                                                                        <h3>Абонемент на 4 посещения</h3>
+                                        </div>
+                                        <p class="a-price__desc">Тренажёрный зал и групповые занятия. Действует в обеих локациях клуба.</p>
+                                        <div class="a-price__rows">
+                                                                                            <div><span>Вход до 15:00</span><b>56 <small>BYN</small></b></div>
+                                                                                            <div><span>В любое время</span><b>64 <small>BYN</small></b></div>
+                                                                                    </div>
+                                        <div class="a-price__foot">
+                                            <span class="a-chips-meta">
+                                                <i class="a-chip"><svg class="icon icon--calendar" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>15 дней</i>                                                                                            </span>
+                                            <button class="a-btn a-btn--primary a-btn--sm" type="button" data-app-order data-kind="order" data-title="Абонемент на 4 посещения" data-price="56 BYN / 64 BYN" data-loc="ул. Гагарина, 36" data-item-id="visits-4">Оформить</button>
+                                        </div>
+                                    </article>
+                                                                                                        <article class="a-price" data-group="visits">
+                                        <div class="a-price__top">
+                                                                                        <h3>Абонемент на 8 посещений</h3>
+                                        </div>
+                                        <p class="a-price__desc">Тренажёрный зал и групповые занятия. Действует в обеих локациях клуба.</p>
+                                        <div class="a-price__rows">
+                                                                                            <div><span>Вход до 15:00</span><b>96 <small>BYN</small></b></div>
+                                                                                            <div><span>В любое время</span><b>112 <small>BYN</small></b></div>
+                                                                                    </div>
+                                        <div class="a-price__foot">
+                                            <span class="a-chips-meta">
+                                                <i class="a-chip"><svg class="icon icon--calendar" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>30 дней</i>                                                                                            </span>
+                                            <button class="a-btn a-btn--primary a-btn--sm" type="button" data-app-order data-kind="order" data-title="Абонемент на 8 посещений" data-price="96 BYN / 112 BYN" data-loc="ул. Гагарина, 36" data-item-id="visits-8">Оформить</button>
+                                        </div>
+                                    </article>
+                                                                                                        <article class="a-price is-featured" data-group="visits">
+                                        <div class="a-price__top">
+                                            <span class="a-badge a-badge--hot">Популярный</span>                                            <h3>Абонемент на 12 посещений</h3>
+                                        </div>
+                                        <p class="a-price__desc">Оптимальный формат для регулярных тренировок 2–3 раза в неделю.</p>
+                                        <div class="a-price__rows">
+                                                                                            <div><span>Вход до 15:00</span><b>120 <small>BYN</small></b></div>
+                                                                                            <div><span>В любое время</span><b>144 <small>BYN</small></b></div>
+                                                                                    </div>
+                                        <div class="a-price__foot">
+                                            <span class="a-chips-meta">
+                                                <i class="a-chip"><svg class="icon icon--calendar" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>45 дней</i>                                                                                            </span>
+                                            <button class="a-btn a-btn--primary a-btn--sm" type="button" data-app-order data-kind="order" data-title="Абонемент на 12 посещений" data-price="120 BYN / 144 BYN" data-loc="ул. Гагарина, 36" data-item-id="visits-12">Оформить</button>
+                                        </div>
+                                    </article>
+                                                                                                        <article class="a-price" data-group="visits">
+                                        <div class="a-price__top">
+                                                                                        <h3>Абонемент на 24 посещения</h3>
+                                        </div>
+                                        <p class="a-price__desc">Для тех, кто тренируется часто и ценит выгодную цену одного занятия.</p>
+                                        <div class="a-price__rows">
+                                                                                            <div><span>Вход до 15:00</span><b>216 <small>BYN</small></b></div>
+                                                                                            <div><span>В любое время</span><b>264 <small>BYN</small></b></div>
+                                                                                    </div>
+                                        <div class="a-price__foot">
+                                            <span class="a-chips-meta">
+                                                <i class="a-chip"><svg class="icon icon--calendar" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>90 дней</i>                                                                                            </span>
+                                            <button class="a-btn a-btn--primary a-btn--sm" type="button" data-app-order data-kind="order" data-title="Абонемент на 24 посещения" data-price="216 BYN / 264 BYN" data-loc="ул. Гагарина, 36" data-item-id="visits-24">Оформить</button>
+                                        </div>
+                                    </article>
+                                                                                                        <article class="a-price is-featured" data-group="unlim">
+                                        <div class="a-price__top">
+                                            <span class="a-badge a-badge--hot">Хит</span>                                            <h3>Безлимит-30</h3>
+                                        </div>
+                                        <p class="a-price__desc">Без ограничений по количеству посещений: тренажёрный зал и групповые программы.</p>
+                                        <div class="a-price__rows">
+                                                                                            <div><span>Вход до 15:00</span><b>120 <small>BYN</small></b></div>
+                                                                                            <div><span>В любое время</span><b>145 <small>BYN</small></b></div>
+                                                                                    </div>
+                                        <div class="a-price__foot">
+                                            <span class="a-chips-meta">
+                                                <i class="a-chip"><svg class="icon icon--calendar" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>30 дней</i>                                                                                            </span>
+                                            <button class="a-btn a-btn--primary a-btn--sm" type="button" data-app-order data-kind="order" data-title="Безлимит-30" data-price="120 BYN / 145 BYN" data-loc="ул. Гагарина, 36" data-item-id="unlim-30">Оформить</button>
+                                        </div>
+                                    </article>
+                                                                                                        <article class="a-price" data-group="unlim">
+                                        <div class="a-price__top">
+                                            <span class="a-badge a-badge--hot">All inclusive</span>                                            <h3>Безлимит-30 All inclusive</h3>
+                                        </div>
+                                        <p class="a-price__desc">Максимальный пакет на 30 дней: посещение в любое время без ограничений.</p>
+                                        <div class="a-price__rows">
+                                                                                            <div><span>В любое время</span><b>165 <small>BYN</small></b></div>
+                                                                                    </div>
+                                        <div class="a-price__foot">
+                                            <span class="a-chips-meta">
+                                                <i class="a-chip"><svg class="icon icon--calendar" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>30 дней</i>                                                                                            </span>
+                                            <button class="a-btn a-btn--primary a-btn--sm" type="button" data-app-order data-kind="order" data-title="Безлимит-30 All inclusive" data-price="165 BYN" data-loc="ул. Гагарина, 36" data-item-id="unlim-30-all">Оформить</button>
+                                        </div>
+                                    </article>
+                                                                                                        <article class="a-price" data-group="unlim">
+                                        <div class="a-price__top">
+                                                                                        <h3>Безлимит-90</h3>
+                                        </div>
+                                        <p class="a-price__desc">Три месяца тренировок без ограничений. Доступна заморозка на 7 дней.</p>
+                                        <div class="a-price__rows">
+                                                                                            <div><span>Вход до 15:00</span><b>330 <small>BYN</small></b></div>
+                                                                                            <div><span>В любое время</span><b>390 <small>BYN</small></b></div>
+                                                                                    </div>
+                                        <div class="a-price__foot">
+                                            <span class="a-chips-meta">
+                                                <i class="a-chip"><svg class="icon icon--calendar" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>90 дней</i>                                                <i class="a-chip a-chip--accent"><svg class="icon icon--clock" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Заморозка 7 дней</i>                                            </span>
+                                            <button class="a-btn a-btn--primary a-btn--sm" type="button" data-app-order data-kind="order" data-title="Безлимит-90" data-price="330 BYN / 390 BYN" data-loc="ул. Гагарина, 36" data-item-id="unlim-90">Оформить</button>
+                                        </div>
+                                    </article>
+                                                                                                        <article class="a-price" data-group="unlim">
+                                        <div class="a-price__top">
+                                            <span class="a-badge a-badge--hot">Выгода</span>                                            <h3>Безлимит-180</h3>
+                                        </div>
+                                        <p class="a-price__desc">Полгода тренировок в обеих локациях. Заморозка на 15 дней уже включена.</p>
+                                        <div class="a-price__rows">
+                                                                                            <div><span>Вход до 15:00</span><b>620 <small>BYN</small></b></div>
+                                                                                            <div><span>В любое время</span><b>740 <small>BYN</small></b></div>
+                                                                                    </div>
+                                        <div class="a-price__foot">
+                                            <span class="a-chips-meta">
+                                                <i class="a-chip"><svg class="icon icon--calendar" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>180 дней</i>                                                <i class="a-chip a-chip--accent"><svg class="icon icon--clock" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Заморозка 15 дней</i>                                            </span>
+                                            <button class="a-btn a-btn--primary a-btn--sm" type="button" data-app-order data-kind="order" data-title="Безлимит-180" data-price="620 BYN / 740 BYN" data-loc="ул. Гагарина, 36" data-item-id="unlim-180">Оформить</button>
+                                        </div>
+                                    </article>
+                                                                                                        <article class="a-price" data-group="unlim">
+                                        <div class="a-price__top">
+                                            <span class="a-badge a-badge--hot">Максимум</span>                                            <h3>Безлимит-360</h3>
+                                        </div>
+                                        <p class="a-price__desc">Годовой безлимит с заморозкой на 30 дней и лучшей ценой месяца тренировок.</p>
+                                        <div class="a-price__rows">
+                                                                                            <div><span>Вход до 15:00</span><b>1160 <small>BYN</small></b></div>
+                                                                                            <div><span>В любое время</span><b>1370 <small>BYN</small></b></div>
+                                                                                    </div>
+                                        <div class="a-price__foot">
+                                            <span class="a-chips-meta">
+                                                <i class="a-chip"><svg class="icon icon--calendar" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>360 дней</i>                                                <i class="a-chip a-chip--accent"><svg class="icon icon--clock" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Заморозка 30 дней</i>                                            </span>
+                                            <button class="a-btn a-btn--primary a-btn--sm" type="button" data-app-order data-kind="order" data-title="Безлимит-360" data-price="1160 BYN / 1370 BYN" data-loc="ул. Гагарина, 36" data-item-id="unlim-360">Оформить</button>
+                                        </div>
+                                    </article>
+                                                                                                        <article class="a-price" data-group="spec">
+                                        <div class="a-price__top">
+                                            <span class="a-badge a-badge--hot">Для работающих</span>                                            <h3>FITNESS LUNCH на 10 посещений</h3>
+                                        </div>
+                                        <p class="a-price__desc">Быстрая тренировка в обед: вход в будни с 12:00 до 14:00.</p>
+                                        <div class="a-price__rows">
+                                                                                            <div><span>Цена</span><b>80 <small>BYN</small></b></div>
+                                                                                    </div>
+                                        <div class="a-price__foot">
+                                            <span class="a-chips-meta">
+                                                <i class="a-chip"><svg class="icon icon--calendar" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>45 дней</i>                                                                                            </span>
+                                            <button class="a-btn a-btn--primary a-btn--sm" type="button" data-app-order data-kind="order" data-title="FITNESS LUNCH на 10 посещений" data-price="80 BYN" data-loc="ул. Гагарина, 36" data-item-id="fitness-lunch">Оформить</button>
+                                        </div>
+                                    </article>
+                                                                                                        <article class="a-price" data-group="spec">
+                                        <div class="a-price__top">
+                                            <span class="a-badge a-badge--hot">Школьникам и студентам</span>                                            <h3>YOUNG на 10 посещений</h3>
+                                        </div>
+                                        <p class="a-price__desc">Для школьников и студентов дневной формы обучения. Вход в любое время.</p>
+                                        <div class="a-price__rows">
+                                                                                            <div><span>Цена</span><b>90 <small>BYN</small></b></div>
+                                                                                    </div>
+                                        <div class="a-price__foot">
+                                            <span class="a-chips-meta">
+                                                <i class="a-chip"><svg class="icon icon--calendar" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>45 дней</i>                                                                                            </span>
+                                            <button class="a-btn a-btn--primary a-btn--sm" type="button" data-app-order data-kind="order" data-title="YOUNG на 10 посещений" data-price="90 BYN" data-loc="ул. Гагарина, 36" data-item-id="young">Оформить</button>
+                                        </div>
+                                    </article>
+                                                                                                        <article class="a-price is-featured" data-group="extra">
+                                        <div class="a-price__top">
+                                            <span class="a-badge a-badge--hot">Хит</span>                                            <h3>Персональная тренировка</h3>
+                                        </div>
+                                        <p class="a-price__desc">Индивидуальная работа с тренером: техника, программа и контроль прогресса.</p>
+                                        <div class="a-price__rows">
+                                                                                            <div><span>60 минут</span><b>35 <small>BYN</small></b></div>
+                                                                                    </div>
+                                        <div class="a-price__foot">
+                                            <span class="a-chips-meta">
+                                                                                                                                            </span>
+                                            <button class="a-btn a-btn--primary a-btn--sm" type="button" data-app-order data-kind="order" data-title="Персональная тренировка" data-price="35 BYN" data-loc="ул. Гагарина, 36" data-item-id="pt-60">Оформить</button>
+                                        </div>
+                                    </article>
+                                                                                                        <article class="a-price" data-group="extra">
+                                        <div class="a-price__top">
+                                                                                        <h3>Тренировка в мини-группе</h3>
+                                        </div>
+                                        <p class="a-price__desc">Персональный подход в небольшой компании: до 5 человек с одним тренером.</p>
+                                        <div class="a-price__rows">
+                                                                                            <div><span>60 минут · до 5 человек</span><b>20 <small>BYN</small></b></div>
+                                                                                    </div>
+                                        <div class="a-price__foot">
+                                            <span class="a-chips-meta">
+                                                                                                                                            </span>
+                                            <button class="a-btn a-btn--primary a-btn--sm" type="button" data-app-order data-kind="order" data-title="Тренировка в мини-группе" data-price="20 BYN" data-loc="ул. Гагарина, 36" data-item-id="mini-group">Оформить</button>
+                                        </div>
+                                    </article>
+                                                                                                        <article class="a-price" data-group="extra">
+                                        <div class="a-price__top">
+                                                                                        <h3>Фитнес для подростков 10–14 лет</h3>
+                                        </div>
+                                        <p class="a-price__desc">Безопасные тренировки с инструктором: осанка, координация и общая физическая форма.</p>
+                                        <div class="a-price__rows">
+                                                                                            <div><span>60 минут</span><b>20 <small>BYN</small></b></div>
+                                                                                    </div>
+                                        <div class="a-price__foot">
+                                            <span class="a-chips-meta">
+                                                                                                                                            </span>
+                                            <button class="a-btn a-btn--primary a-btn--sm" type="button" data-app-order data-kind="order" data-title="Фитнес для подростков 10–14 лет" data-price="20 BYN" data-loc="ул. Гагарина, 36" data-item-id="teen-fit">Оформить</button>
+                                        </div>
+                                    </article>
+                                                                                                        <article class="a-price" data-group="extra">
+                                        <div class="a-price__top">
+                                                                                        <h3>Составление программы тренировок</h3>
+                                        </div>
+                                        <p class="a-price__desc">Индивидуальный план занятий под вашу цель и уровень подготовки.</p>
+                                        <div class="a-price__rows">
+                                                                                            <div><span>Разово</span><b>30 <small>BYN</small></b></div>
+                                                                                    </div>
+                                        <div class="a-price__foot">
+                                            <span class="a-chips-meta">
+                                                                                                                                            </span>
+                                            <button class="a-btn a-btn--primary a-btn--sm" type="button" data-app-order data-kind="order" data-title="Составление программы тренировок" data-price="30 BYN" data-loc="ул. Гагарина, 36" data-item-id="program">Оформить</button>
+                                        </div>
+                                    </article>
+                                                                                                        <article class="a-price" data-group="extra">
+                                        <div class="a-price__top">
+                                                                                        <h3>Заморозка абонемента</h3>
+                                        </div>
+                                        <p class="a-price__desc">Разовая заморозка на срок до 30 дней. В пакетах 90/180/360 дней часть заморозки уже включена.</p>
+                                        <div class="a-price__rows">
+                                                                                            <div><span>Разово · до 30 дней</span><b>25 <small>BYN</small></b></div>
+                                                                                    </div>
+                                        <div class="a-price__foot">
+                                            <span class="a-chips-meta">
+                                                                                                                                            </span>
+                                            <button class="a-btn a-btn--primary a-btn--sm" type="button" data-app-order data-kind="order" data-title="Заморозка абонемента" data-price="25 BYN" data-loc="ул. Гагарина, 36" data-item-id="freeze">Оформить</button>
+                                        </div>
+                                    </article>
+                                                                                                        <article class="a-price" data-group="extra">
+                                        <div class="a-price__top">
+                                                                                        <h3>Переоформление абонемента</h3>
+                                        </div>
+                                        <p class="a-price__desc">Оформление абонемента на другое лицо.</p>
+                                        <div class="a-price__rows">
+                                                                                            <div><span>Разово</span><b>25 <small>BYN</small></b></div>
+                                                                                    </div>
+                                        <div class="a-price__foot">
+                                            <span class="a-chips-meta">
+                                                                                                                                            </span>
+                                            <button class="a-btn a-btn--primary a-btn--sm" type="button" data-app-order data-kind="order" data-title="Переоформление абонемента" data-price="25 BYN" data-loc="ул. Гагарина, 36" data-item-id="transfer">Оформить</button>
+                                        </div>
+                                    </article>
+                                                                                                        <article class="a-price" data-group="extra">
+                                        <div class="a-price__top">
+                                                                                        <h3>Шкафчик VIP</h3>
+                                        </div>
+                                        <p class="a-price__desc">Аренда шкафчика в раздевалке на 30 дней.</p>
+                                        <div class="a-price__rows">
+                                                                                            <div><span>30 дней</span><b>35 <small>BYN</small></b></div>
+                                                                                    </div>
+                                        <div class="a-price__foot">
+                                            <span class="a-chips-meta">
+                                                                                                                                            </span>
+                                            <button class="a-btn a-btn--primary a-btn--sm" type="button" data-app-order data-kind="order" data-title="Шкафчик VIP" data-price="35 BYN" data-loc="ул. Гагарина, 36" data-item-id="locker-vip">Оформить</button>
+                                        </div>
+                                    </article>
+                                                                                                        <article class="a-price" data-group="extra">
+                                        <div class="a-price__top">
+                                                                                        <h3>Шкафчик Стандарт</h3>
+                                        </div>
+                                        <p class="a-price__desc">Аренда шкафчика в раздевалке на 30 дней.</p>
+                                        <div class="a-price__rows">
+                                                                                            <div><span>30 дней</span><b>30 <small>BYN</small></b></div>
+                                                                                    </div>
+                                        <div class="a-price__foot">
+                                            <span class="a-chips-meta">
+                                                                                                                                            </span>
+                                            <button class="a-btn a-btn--primary a-btn--sm" type="button" data-app-order data-kind="order" data-title="Шкафчик Стандарт" data-price="30 BYN" data-loc="ул. Гагарина, 36" data-item-id="locker-std">Оформить</button>
+                                        </div>
+                                    </article>
+                                                                                                        <article class="a-price" data-group="extra">
+                                        <div class="a-price__top">
+                                                                                        <h3>Шкафчик в тренажёрном зале</h3>
+                                        </div>
+                                        <p class="a-price__desc">Аренда шкафчика в тренажёрном зале на 30 дней.</p>
+                                        <div class="a-price__rows">
+                                                                                            <div><span>30 дней</span><b>20 <small>BYN</small></b></div>
+                                                                                    </div>
+                                        <div class="a-price__foot">
+                                            <span class="a-chips-meta">
+                                                                                                                                            </span>
+                                            <button class="a-btn a-btn--primary a-btn--sm" type="button" data-app-order data-kind="order" data-title="Шкафчик в тренажёрном зале" data-price="20 BYN" data-loc="ул. Гагарина, 36" data-item-id="locker-gym">Оформить</button>
+                                        </div>
+                                    </article>
+                                                                                                        <article class="a-price" data-group="extra">
+                                        <div class="a-price__top">
+                                                                                        <h3>Аренда полотенца</h3>
+                                        </div>
+                                        <p class="a-price__desc">Большое или маленькое полотенце на тренировку.</p>
+                                        <div class="a-price__rows">
+                                                                                            <div><span>Большое</span><b>4 <small>BYN</small></b></div>
+                                                                                            <div><span>Маленькое</span><b>2,50 <small>BYN</small></b></div>
+                                                                                    </div>
+                                        <div class="a-price__foot">
+                                            <span class="a-chips-meta">
+                                                                                                                                            </span>
+                                            <button class="a-btn a-btn--primary a-btn--sm" type="button" data-app-order data-kind="order" data-title="Аренда полотенца" data-price="4 BYN / 2,50 BYN" data-loc="ул. Гагарина, 36" data-item-id="towel">Оформить</button>
+                                        </div>
+                                    </article>
+                                                                                                        <article class="a-price is-featured" data-group="oct">
+                                        <div class="a-price__top">
+                                            <span class="a-badge a-badge--hot">Хит</span>                                            <h3>UNLIM-30</h3>
+                                        </div>
+                                        <p class="a-price__desc">Безлимит на 30 дней в обновлённом тренажёрном зале NEW GYM на пр. Октября, 41.</p>
+                                        <div class="a-price__rows">
+                                                                                            <div><span>Вход до 15:00</span><b>110 <small>BYN</small></b></div>
+                                                                                            <div><span>В любое время</span><b>130 <small>BYN</small></b></div>
+                                                                                    </div>
+                                        <div class="a-price__foot">
+                                            <span class="a-chips-meta">
+                                                <i class="a-chip"><svg class="icon icon--calendar" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>30 дней</i>                                                                                            </span>
+                                            <button class="a-btn a-btn--primary a-btn--sm" type="button" data-app-order data-kind="order" data-title="UNLIM-30" data-price="110 BYN / 130 BYN" data-loc="пр. Октября, 41" data-item-id="oct-30">Оформить</button>
+                                        </div>
+                                    </article>
+                                                                                                        <article class="a-price" data-group="oct">
+                                        <div class="a-price__top">
+                                                                                        <h3>UNLIM-90</h3>
+                                        </div>
+                                        <p class="a-price__desc">Три месяца безлимитных тренировок в зале NEW GYM.</p>
+                                        <div class="a-price__rows">
+                                                                                            <div><span>Вход до 15:00</span><b>300 <small>BYN</small></b></div>
+                                                                                            <div><span>В любое время</span><b>360 <small>BYN</small></b></div>
+                                                                                    </div>
+                                        <div class="a-price__foot">
+                                            <span class="a-chips-meta">
+                                                <i class="a-chip"><svg class="icon icon--calendar" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>90 дней</i>                                                                                            </span>
+                                            <button class="a-btn a-btn--primary a-btn--sm" type="button" data-app-order data-kind="order" data-title="UNLIM-90" data-price="300 BYN / 360 BYN" data-loc="пр. Октября, 41" data-item-id="oct-90">Оформить</button>
+                                        </div>
+                                    </article>
+                                                                                                        <article class="a-price" data-group="oct">
+                                        <div class="a-price__top">
+                                            <span class="a-badge a-badge--hot">Выгода</span>                                            <h3>UNLIM-180</h3>
+                                        </div>
+                                        <p class="a-price__desc">Полгода тренировок в NEW GYM с заморозкой на 15 дней.</p>
+                                        <div class="a-price__rows">
+                                                                                            <div><span>Вход до 15:00</span><b>560 <small>BYN</small></b></div>
+                                                                                            <div><span>В любое время</span><b>680 <small>BYN</small></b></div>
+                                                                                    </div>
+                                        <div class="a-price__foot">
+                                            <span class="a-chips-meta">
+                                                <i class="a-chip"><svg class="icon icon--calendar" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>180 дней</i>                                                <i class="a-chip a-chip--accent"><svg class="icon icon--clock" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Заморозка 15 дней</i>                                            </span>
+                                            <button class="a-btn a-btn--primary a-btn--sm" type="button" data-app-order data-kind="order" data-title="UNLIM-180" data-price="560 BYN / 680 BYN" data-loc="пр. Октября, 41" data-item-id="oct-180">Оформить</button>
+                                        </div>
+                                    </article>
+                                                                                                        <article class="a-price" data-group="oct">
+                                        <div class="a-price__top">
+                                            <span class="a-badge a-badge--hot">Максимум</span>                                            <h3>UNLIM-360</h3>
+                                        </div>
+                                        <p class="a-price__desc">Годовой безлимит NEW GYM с заморозкой на 30 дней.</p>
+                                        <div class="a-price__rows">
+                                                                                            <div><span>Вход до 15:00</span><b>1040 <small>BYN</small></b></div>
+                                                                                            <div><span>В любое время</span><b>1250 <small>BYN</small></b></div>
+                                                                                    </div>
+                                        <div class="a-price__foot">
+                                            <span class="a-chips-meta">
+                                                <i class="a-chip"><svg class="icon icon--calendar" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>360 дней</i>                                                <i class="a-chip a-chip--accent"><svg class="icon icon--clock" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Заморозка 30 дней</i>                                            </span>
+                                            <button class="a-btn a-btn--primary a-btn--sm" type="button" data-app-order data-kind="order" data-title="UNLIM-360" data-price="1040 BYN / 1250 BYN" data-loc="пр. Октября, 41" data-item-id="oct-360">Оформить</button>
+                                        </div>
+                                    </article>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                </div>
+                            <p class="a-note">Срок активации всех пакетов — 30 дней с момента приобретения. Скидки до 15% за непрерывное продление. Оплата: в приложении, через ЕРИП (код 15416-1-1) или в кассе клуба.</p>
+                        </section>
+
+                        <!-- ================= SPA ================= -->
+                        <section class="app-screen" data-screen="spa" aria-label="SPA и Beauty Tonus">
+                            <div class="a-head">
+                                <h2 class="a-h2">SPA &amp; Beauty Tonus</h2>
+                                <p class="a-sub">ул. Гагарина, 36 · массаж, солярий, сауна</p>
+                            </div>
+                            <div class="a-chips" data-app-spa-chips>
+                                <button type="button" class="is-active" data-spa-group="all">Все</button>
+                                <button type="button" data-spa-group="spa">Массаж</button>
+                                <button type="button" data-spa-group="solarium">Солярий</button>
+                                <button type="button" data-spa-group="sauna">Сауна</button>
+                            </div>
+                            <div class="a-cards" data-app-spa-list>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        <article class="a-price" data-group="spa">
+                                        <div class="a-price__top">
+                                                                                        <h3>Расслабляющий классический массаж · 20 мин</h3>
+                                        </div>
+                                        <p class="a-price__desc">Мягкое расслабление и снятие напряжения после рабочего дня.</p>
+                                        <div class="a-price__rows">
+                                                                                            <div><span>1 процедура</span><b>25 <small>BYN</small></b></div>
+                                                                                            <div><span>5 процедур</span><b>118 <small>BYN</small></b></div>
+                                                                                            <div><span>10 процедур</span><b>225 <small>BYN</small></b></div>
+                                                                                    </div>
+                                        <div class="a-price__foot">
+                                            <span class="a-chips-meta"><i class="a-chip">Массаж</i></span>
+                                                                                            <button class="a-btn a-btn--primary a-btn--sm" type="button" data-app-order data-kind="order" data-title="Расслабляющий классический массаж · 20 мин" data-price="25 BYN / 118 BYN / 225 BYN" data-loc="SPA &amp; Beauty Tonus, ул. Гагарина, 36" data-item-id="spa-relax-20">Записаться</button>
+                                                                                    </div>
+                                    </article>
+                                                                                                                                            <article class="a-price" data-group="spa">
+                                        <div class="a-price__top">
+                                                                                        <h3>Расслабляющий классический массаж · 30 мин</h3>
+                                        </div>
+                                        <p class="a-price__desc">Классическая техника: мягкое расслабление мышц всего тела.</p>
+                                        <div class="a-price__rows">
+                                                                                            <div><span>1 процедура</span><b>35 <small>BYN</small></b></div>
+                                                                                            <div><span>5 процедур</span><b>166 <small>BYN</small></b></div>
+                                                                                            <div><span>10 процедур</span><b>315 <small>BYN</small></b></div>
+                                                                                    </div>
+                                        <div class="a-price__foot">
+                                            <span class="a-chips-meta"><i class="a-chip">Массаж</i></span>
+                                                                                            <button class="a-btn a-btn--primary a-btn--sm" type="button" data-app-order data-kind="order" data-title="Расслабляющий классический массаж · 30 мин" data-price="35 BYN / 166 BYN / 315 BYN" data-loc="SPA &amp; Beauty Tonus, ул. Гагарина, 36" data-item-id="spa-relax-30">Записаться</button>
+                                                                                    </div>
+                                    </article>
+                                                                                                                                            <article class="a-price is-featured" data-group="spa">
+                                        <div class="a-price__top">
+                                            <span class="a-badge a-badge--hot">Хит SPA</span>                                            <h3>Расслабляющий классический массаж · 60 мин</h3>
+                                        </div>
+                                        <p class="a-price__desc">Глубокая релаксация и восстановление. Самый востребованный формат в Beauty Tonus.</p>
+                                        <div class="a-price__rows">
+                                                                                            <div><span>1 процедура</span><b>50 <small>BYN</small></b></div>
+                                                                                            <div><span>5 процедур</span><b>237 <small>BYN</small></b></div>
+                                                                                            <div><span>10 процедур</span><b>450 <small>BYN</small></b></div>
+                                                                                    </div>
+                                        <div class="a-price__foot">
+                                            <span class="a-chips-meta"><i class="a-chip">Массаж</i></span>
+                                                                                            <button class="a-btn a-btn--primary a-btn--sm" type="button" data-app-order data-kind="order" data-title="Расслабляющий классический массаж · 60 мин" data-price="50 BYN / 237 BYN / 450 BYN" data-loc="SPA &amp; Beauty Tonus, ул. Гагарина, 36" data-item-id="spa-relax-60">Записаться</button>
+                                                                                    </div>
+                                    </article>
+                                                                                                                                            <article class="a-price" data-group="spa">
+                                        <div class="a-price__top">
+                                                                                        <h3>Расслабляющий классический массаж · 90 мин</h3>
+                                        </div>
+                                        <p class="a-price__desc">Полтора часа заботы о теле: проработка всех зон в спокойном темпе.</p>
+                                        <div class="a-price__rows">
+                                                                                            <div><span>1 процедура</span><b>80 <small>BYN</small></b></div>
+                                                                                    </div>
+                                        <div class="a-price__foot">
+                                            <span class="a-chips-meta"><i class="a-chip">Массаж</i></span>
+                                                                                            <button class="a-btn a-btn--primary a-btn--sm" type="button" data-app-order data-kind="order" data-title="Расслабляющий классический массаж · 90 мин" data-price="80 BYN" data-loc="SPA &amp; Beauty Tonus, ул. Гагарина, 36" data-item-id="spa-relax-90">Записаться</button>
+                                                                                    </div>
+                                    </article>
+                                                                                                                                            <article class="a-price" data-group="spa">
+                                        <div class="a-price__top">
+                                                                                        <h3>Массаж «Упругая кожа» · 60 мин</h3>
+                                        </div>
+                                        <p class="a-price__desc">Расслабляющий массаж с акцентом на тонус и упругость кожи.</p>
+                                        <div class="a-price__rows">
+                                                                                            <div><span>1 процедура</span><b>55 <small>BYN</small></b></div>
+                                                                                            <div><span>5 процедур</span><b>261 <small>BYN</small></b></div>
+                                                                                            <div><span>10 процедур</span><b>495 <small>BYN</small></b></div>
+                                                                                    </div>
+                                        <div class="a-price__foot">
+                                            <span class="a-chips-meta"><i class="a-chip">Массаж</i></span>
+                                                                                            <button class="a-btn a-btn--primary a-btn--sm" type="button" data-app-order data-kind="order" data-title="Массаж «Упругая кожа» · 60 мин" data-price="55 BYN / 261 BYN / 495 BYN" data-loc="SPA &amp; Beauty Tonus, ул. Гагарина, 36" data-item-id="spa-skin">Записаться</button>
+                                                                                    </div>
+                                    </article>
+                                                                                                                                            <article class="a-price" data-group="spa">
+                                        <div class="a-price__top">
+                                                                                        <h3>Спортивный классический массаж · 40 мин</h3>
+                                        </div>
+                                        <p class="a-price__desc">Восстановление после силовых и кардио-тренировок.</p>
+                                        <div class="a-price__rows">
+                                                                                            <div><span>1 процедура</span><b>50 <small>BYN</small></b></div>
+                                                                                            <div><span>5 процедур</span><b>237 <small>BYN</small></b></div>
+                                                                                            <div><span>10 процедур</span><b>450 <small>BYN</small></b></div>
+                                                                                    </div>
+                                        <div class="a-price__foot">
+                                            <span class="a-chips-meta"><i class="a-chip">Массаж</i></span>
+                                                                                            <button class="a-btn a-btn--primary a-btn--sm" type="button" data-app-order data-kind="order" data-title="Спортивный классический массаж · 40 мин" data-price="50 BYN / 237 BYN / 450 BYN" data-loc="SPA &amp; Beauty Tonus, ул. Гагарина, 36" data-item-id="spa-sport-40">Записаться</button>
+                                                                                    </div>
+                                    </article>
+                                                                                                                                            <article class="a-price" data-group="spa">
+                                        <div class="a-price__top">
+                                                                                        <h3>Спортивный классический массаж · 60 мин</h3>
+                                        </div>
+                                        <p class="a-price__desc">Глубокая проработка мышц для восстановления и профилактики травм.</p>
+                                        <div class="a-price__rows">
+                                                                                            <div><span>1 процедура</span><b>60 <small>BYN</small></b></div>
+                                                                                            <div><span>5 процедур</span><b>285 <small>BYN</small></b></div>
+                                                                                            <div><span>10 процедур</span><b>540 <small>BYN</small></b></div>
+                                                                                    </div>
+                                        <div class="a-price__foot">
+                                            <span class="a-chips-meta"><i class="a-chip">Массаж</i></span>
+                                                                                            <button class="a-btn a-btn--primary a-btn--sm" type="button" data-app-order data-kind="order" data-title="Спортивный классический массаж · 60 мин" data-price="60 BYN / 285 BYN / 540 BYN" data-loc="SPA &amp; Beauty Tonus, ул. Гагарина, 36" data-item-id="spa-sport-60">Записаться</button>
+                                                                                    </div>
+                                    </article>
+                                                                                                                                            <article class="a-price" data-group="spa">
+                                        <div class="a-price__top">
+                                                                                        <h3>Массаж «Заряд энергии»</h3>
+                                        </div>
+                                        <p class="a-price__desc">Расслабляющий массаж, который возвращает бодрость и лёгкость.</p>
+                                        <div class="a-price__rows">
+                                                                                            <div><span>30 мин</span><b>40 <small>BYN</small></b></div>
+                                                                                            <div><span>40 мин</span><b>50 <small>BYN</small></b></div>
+                                                                                            <div><span>50 мин</span><b>60 <small>BYN</small></b></div>
+                                                                                            <div><span>60 мин</span><b>65 <small>BYN</small></b></div>
+                                                                                            <div><span>90 мин</span><b>95 <small>BYN</small></b></div>
+                                                                                    </div>
+                                        <div class="a-price__foot">
+                                            <span class="a-chips-meta"><i class="a-chip">Массаж</i></span>
+                                                                                            <button class="a-btn a-btn--primary a-btn--sm" type="button" data-app-order data-kind="order" data-title="Массаж «Заряд энергии»" data-price="40 BYN / 50 BYN / 60 BYN / 65 BYN / 95 BYN" data-loc="SPA &amp; Beauty Tonus, ул. Гагарина, 36" data-item-id="spa-energy">Записаться</button>
+                                                                                    </div>
+                                    </article>
+                                                                                                                                            <article class="a-price" data-group="spa">
+                                        <div class="a-price__top">
+                                                                                        <h3>Восточный оздоровительно-восстановительный массаж</h3>
+                                        </div>
+                                        <p class="a-price__desc">Техника восточного массажа для восстановления баланса и подвижности.</p>
+                                        <div class="a-price__rows">
+                                                                                            <div><span>30 мин</span><b>35 <small>BYN</small></b></div>
+                                                                                            <div><span>40 мин</span><b>40 <small>BYN</small></b></div>
+                                                                                            <div><span>60 мин</span><b>50 <small>BYN</small></b></div>
+                                                                                            <div><span>90 мин</span><b>80 <small>BYN</small></b></div>
+                                                                                            <div><span>120 мин</span><b>90 <small>BYN</small></b></div>
+                                                                                    </div>
+                                        <div class="a-price__foot">
+                                            <span class="a-chips-meta"><i class="a-chip">Массаж</i></span>
+                                                                                            <button class="a-btn a-btn--primary a-btn--sm" type="button" data-app-order data-kind="order" data-title="Восточный оздоровительно-восстановительный массаж" data-price="35 BYN / 40 BYN / 50 BYN / 80 BYN / 90 BYN" data-loc="SPA &amp; Beauty Tonus, ул. Гагарина, 36" data-item-id="spa-east">Записаться</button>
+                                                                                    </div>
+                                    </article>
+                                                                                                                                            <article class="a-price" data-group="spa">
+                                        <div class="a-price__top">
+                                                                                        <h3>Стоун-массаж</h3>
+                                        </div>
+                                        <p class="a-price__desc">Массаж горячими камнями: глубокое прогревание и расслабление мышц.</p>
+                                        <div class="a-price__rows">
+                                                                                            <div><span>60 мин</span><b>60 <small>BYN</small></b></div>
+                                                                                            <div><span>90 мин</span><b>90 <small>BYN</small></b></div>
+                                                                                            <div><span>120 мин</span><b>120 <small>BYN</small></b></div>
+                                                                                    </div>
+                                        <div class="a-price__foot">
+                                            <span class="a-chips-meta"><i class="a-chip">Массаж</i></span>
+                                                                                            <button class="a-btn a-btn--primary a-btn--sm" type="button" data-app-order data-kind="order" data-title="Стоун-массаж" data-price="60 BYN / 90 BYN / 120 BYN" data-loc="SPA &amp; Beauty Tonus, ул. Гагарина, 36" data-item-id="spa-stone">Записаться</button>
+                                                                                    </div>
+                                    </article>
+                                                                                                                                            <article class="a-price" data-group="spa">
+                                        <div class="a-price__top">
+                                                                                        <h3>Массаж лица «Молодость плюс» · 40 мин</h3>
+                                        </div>
+                                        <p class="a-price__desc">Комплексный уход: тонус кожи, лимфодренаж и расслабление.</p>
+                                        <div class="a-price__rows">
+                                                                                            <div><span>40 минут</span><b>60 <small>BYN</small></b></div>
+                                                                                    </div>
+                                        <div class="a-price__foot">
+                                            <span class="a-chips-meta"><i class="a-chip">Массаж</i></span>
+                                                                                            <button class="a-btn a-btn--primary a-btn--sm" type="button" data-app-order data-kind="order" data-title="Массаж лица «Молодость плюс» · 40 мин" data-price="60 BYN" data-loc="SPA &amp; Beauty Tonus, ул. Гагарина, 36" data-item-id="spa-face">Записаться</button>
+                                                                                    </div>
+                                    </article>
+                                                                                                                                            <article class="a-price" data-group="spa">
+                                        <div class="a-price__top">
+                                                                                        <h3>Балийский расслабляющий массаж · 90 мин</h3>
+                                        </div>
+                                        <p class="a-price__desc">Программа VIP-мастера: сочетание техник для полного восстановления.</p>
+                                        <div class="a-price__rows">
+                                                                                            <div><span>90 минут</span><b>75 <small>BYN</small></b></div>
+                                                                                    </div>
+                                        <div class="a-price__foot">
+                                            <span class="a-chips-meta"><i class="a-chip">Массаж</i></span>
+                                                                                            <button class="a-btn a-btn--primary a-btn--sm" type="button" data-app-order data-kind="order" data-title="Балийский расслабляющий массаж · 90 мин" data-price="75 BYN" data-loc="SPA &amp; Beauty Tonus, ул. Гагарина, 36" data-item-id="spa-bali">Записаться</button>
+                                                                                    </div>
+                                    </article>
+                                                                                                                                            <article class="a-price is-featured" data-group="solarium">
+                                        <div class="a-price__top">
+                                            <span class="a-badge a-badge--hot">Новые лампы</span>                                            <h3>Солярий · 1 минута</h3>
+                                        </div>
+                                        <p class="a-price__desc">Вертикальный солярий с новыми лампами. Ул. Гагарина, 36.</p>
+                                        <div class="a-price__rows">
+                                                                                            <div><span>1 минута</span><b>1,90 <small>BYN</small></b></div>
+                                                                                    </div>
+                                        <div class="a-price__foot">
+                                            <span class="a-chips-meta"><i class="a-chip">Солярий</i></span>
+                                                                                            <button class="a-btn a-btn--primary a-btn--sm" type="button" data-app-order data-kind="order" data-title="Солярий · 1 минута" data-price="1,90 BYN" data-loc="SPA &amp; Beauty Tonus, ул. Гагарина, 36" data-item-id="sol-1">Записаться</button>
+                                                                                    </div>
+                                    </article>
+                                                                                                                                            <article class="a-price" data-group="solarium">
+                                        <div class="a-price__top">
+                                                                                        <h3>Абонемент на 30 минут</h3>
+                                        </div>
+                                        <p class="a-price__desc">Выгоднее разового посещения: 30 минут за 55 BYN.</p>
+                                        <div class="a-price__rows">
+                                                                                            <div><span>30 минут</span><b>55 <small>BYN</small></b></div>
+                                                                                    </div>
+                                        <div class="a-price__foot">
+                                            <span class="a-chips-meta"><i class="a-chip">Солярий</i></span>
+                                                                                            <button class="a-btn a-btn--primary a-btn--sm" type="button" data-app-order data-kind="order" data-title="Абонемент на 30 минут" data-price="55 BYN" data-loc="SPA &amp; Beauty Tonus, ул. Гагарина, 36" data-item-id="sol-30">Записаться</button>
+                                                                                    </div>
+                                    </article>
+                                                                                                                                            <article class="a-price" data-group="solarium">
+                                        <div class="a-price__top">
+                                            <span class="a-badge a-badge--hot">Выгода</span>                                            <h3>Абонемент на 60 минут</h3>
+                                        </div>
+                                        <p class="a-price__desc">60 минут ровного загара по цене 100 BYN.</p>
+                                        <div class="a-price__rows">
+                                                                                            <div><span>60 минут</span><b>100 <small>BYN</small></b></div>
+                                                                                    </div>
+                                        <div class="a-price__foot">
+                                            <span class="a-chips-meta"><i class="a-chip">Солярий</i></span>
+                                                                                            <button class="a-btn a-btn--primary a-btn--sm" type="button" data-app-order data-kind="order" data-title="Абонемент на 60 минут" data-price="100 BYN" data-loc="SPA &amp; Beauty Tonus, ул. Гагарина, 36" data-item-id="sol-60">Записаться</button>
+                                                                                    </div>
+                                    </article>
+                                                                                                                                            <article class="a-price" data-group="solarium">
+                                        <div class="a-price__top">
+                                            <span class="a-badge a-badge--hot">Максимум</span>                                            <h3>Абонемент на 100 минут</h3>
+                                        </div>
+                                        <p class="a-price__desc">Самый выгодный пакет солярия — 1,50 BYN за минуту.</p>
+                                        <div class="a-price__rows">
+                                                                                            <div><span>100 минут</span><b>150 <small>BYN</small></b></div>
+                                                                                    </div>
+                                        <div class="a-price__foot">
+                                            <span class="a-chips-meta"><i class="a-chip">Солярий</i></span>
+                                                                                            <button class="a-btn a-btn--primary a-btn--sm" type="button" data-app-order data-kind="order" data-title="Абонемент на 100 минут" data-price="150 BYN" data-loc="SPA &amp; Beauty Tonus, ул. Гагарина, 36" data-item-id="sol-100">Записаться</button>
+                                                                                    </div>
+                                    </article>
+                                                                                                                                            <article class="a-price is-featured" data-group="sauna">
+                                        <div class="a-price__top">
+                                            <span class="a-badge a-badge--hot">Гагарина, 36</span>                                            <h3>Финская сауна</h3>
+                                        </div>
+                                        <p class="a-price__desc">Сауна на ул. Гагарина, 36. Запись и стоимость посещения — у администраторов клуба или по телефону.</p>
+                                        <div class="a-price__rows">
+                                                                                            <div><span>Пн · Вт · Чт</span><b>15:00–21:30 <small>BYN</small></b></div>
+                                                                                            <div><span>Суббота</span><b>13:00–19:30 <small>BYN</small></b></div>
+                                                                                            <div><span>Воскресенье</span><b>13:00–18:30 <small>BYN</small></b></div>
+                                                                                    </div>
+                                        <div class="a-price__foot">
+                                            <span class="a-chips-meta"><i class="a-chip">Сауна</i></span>
+                                                                                            <a class="a-btn a-btn--ghost a-btn--sm" href="tel:+375291110904">Позвонить</a>
+                                                                                    </div>
+                                    </article>
+                                                            </div>
+                            <p class="a-note">Beauty Tonus — пространство заботы о себе на ул. Гагарина, 36. Запись также по телефону +375 (29) 111-09-04.</p>
+                        </section>
+
+                        <!-- ================= ПРОФИЛЬ ================= -->
+                        <section class="app-screen" data-screen="profile" aria-label="Профиль">
+                            <div class="a-profile-head">
+                                <div class="a-ava" aria-hidden="true">М</div>
+                                <div class="a-profile-head__text">
+                                    <b>Мария Ковалёва</b>
+                                    <span>Клиент клуба с 2025 года</span>
+                                </div>
+                                <button class="a-icon-btn" type="button" data-toast="Профиль — демо-данные для презентации" aria-label="О профиле"><svg class="ai ai--18"><use href="#ai-bell"/></svg></button>
+                            </div>
+
+                            <div class="a-clubcard">
+                                <div class="a-clubcard__top">
+                                    <span>Клубная карта</span>
+                                    <img src="../assets/img/logo-wide.png?v=1798641399" width="86" height="25" alt="Тонус плюс">
+                                </div>
+                                <div class="a-clubcard__body">
+                                    <div class="a-clubcard__qr"><img src="assets/qr-card.svg" width="88" height="88" loading="lazy" alt="QR-код клубной карты"></div>
+                                    <div class="a-clubcard__info">
+                                        <span class="a-chip a-chip--ok">Активна</span>
+                                        <b>Безлимит-30</b>
+                                        <span>вход до 15:00 · до 29 января 2027</span>
+                                    </div>
+                                </div>
+                                <p class="a-clubcard__num">ID 1042 8890 · ул. Гагарина, 36</p>
+                            </div>
+
+                            <div class="a-sec-head">
+                                <h3>Мои записи и заявки</h3>
+                                <span class="a-count" data-app-req-count></span>
+                            </div>
+                            <div class="a-empty" data-app-req-empty>
+                                <svg class="ai ai--22"><use href="#ai-calendar"/></svg>
+                                <b>Пока пусто</b>
+                                <span>Запишитесь на занятие или оформите абонемент — всё появится здесь.</span>
+                            </div>
+                            <div class="a-reqs" data-app-reqs hidden></div>
+
+                            <div class="a-settings">
+                                <label class="a-switch">
+                                    <span><b>Push-уведомления</b><small>Акции, новости и напоминания</small></span>
+                                    <input type="checkbox" data-app-toggle="push" checked>
+                                    <i aria-hidden="true"></i>
+                                </label>
+                                <label class="a-switch">
+                                    <span><b>Напоминания о занятии</b><small>За 2 часа до начала тренировки</small></span>
+                                    <input type="checkbox" data-app-toggle="remind" checked>
+                                    <i aria-hidden="true"></i>
+                                </label>
+                            </div>
+
+                            <div class="a-contact-card">
+                                <a href="tel:+375291110904"><svg class="ai ai--18"><use href="#ai-phone"/></svg><span><b>+375 (29) 111-09-04</b><small>ул. Гагарина, 36</small></span></a>
+                                <a href="tel:+375296024780"><svg class="ai ai--18"><use href="#ai-phone"/></svg><span><b>+375 (29) 602-47-80</b><small>пр. Октября, 41</small></span></a>
+                                <a href="mailto:tonus.plus@mail.ru"><svg class="ai ai--18"><use href="#ai-external"/></svg><span><b>tonus.plus@mail.ru</b><small>почта клуба</small></span></a>
+                                <a href="https://www.instagram.com/tonus_plus/" target="_blank" rel="noopener noreferrer"><svg class="ai ai--18"><use href="#ai-instagram"/></svg><span><b>@tonus_plus</b><small>Instagram клуба</small></span></a>
+                                <a href="../index.html"><svg class="ai ai--18"><use href="#ai-external"/></svg><span><b>Открыть сайт клуба</b><small>полный прайс, новости, тренеры</small></span></a>
+                            </div>
+                        </section>
+                    </main>
+
+                    <nav class="app-nav" aria-label="Разделы приложения">
+                        <button type="button" class="app-nav__item is-active" data-nav="home"><svg class="ai ai--21"><use href="#ai-home"/></svg><span>Главная</span></button>
+                        <button type="button" class="app-nav__item" data-nav="schedule"><svg class="ai ai--21"><use href="#ai-calendar"/></svg><span>Расписание</span></button>
+                        <button type="button" class="app-nav__item" data-nav="prices"><svg class="ai ai--21"><use href="#ai-card"/></svg><span>Абонементы</span></button>
+                        <button type="button" class="app-nav__item" data-nav="spa"><svg class="ai ai--21"><use href="#ai-sparkles"/></svg><span>SPA</span></button>
+                        <button type="button" class="app-nav__item" data-nav="profile"><svg class="ai ai--21"><use href="#ai-user"/></svg><span>Профиль</span></button>
+                    </nav>
+
+                    <div class="app-toast" data-app-toast role="status" aria-live="polite"></div>
+
+                    <!-- Нижний лист: оформление / запись -->
+                    <div class="a-sheet" data-app-sheet hidden>
+                        <div class="a-sheet__backdrop" data-sheet-close></div>
+                        <div class="a-sheet__panel" role="dialog" aria-modal="true" aria-labelledby="sheet-title" tabindex="-1">
+                            <i class="a-sheet__handle" aria-hidden="true"></i>
+                            <button class="a-sheet__close" type="button" data-sheet-close aria-label="Закрыть"><svg class="ai ai--18"><use href="#ai-close"/></svg></button>
+
+                            <div data-sheet-form-wrap>
+                                <p class="a-kicker" data-sheet-kicker>Заявка</p>
+                                <h3 class="a-sheet__title" id="sheet-title" data-sheet-title>Оформление</h3>
+                                <p class="a-sheet__price" data-sheet-price></p>
+                                <p class="a-sheet__note" data-sheet-note hidden></p>
+                                <form class="a-form" data-sheet-form novalidate>
+                                    <div class="a-field">
+                                        <label for="as-name">Ваше имя</label>
+                                        <input id="as-name" type="text" placeholder="Как к вам обращаться" autocomplete="given-name" maxlength="80" data-sheet-name>
+                                    </div>
+                                    <div class="a-field">
+                                        <label for="as-phone">Телефон</label>
+                                        <input id="as-phone" type="tel" placeholder="+375 (29) XXX-XX-XX" autocomplete="tel" inputmode="tel" maxlength="25" data-sheet-phone>
+                                    </div>
+                                    <div class="a-field">
+                                        <label for="as-loc">Локация</label>
+                                        <select id="as-loc" data-sheet-loc>
+                                            <option value="ул. Гагарина, 36">ул. Гагарина, 36 — многофункциональный клуб</option>
+                                            <option value="пр. Октября, 41">пр. Октября, 41 — тренажёрный зал NEW GYM</option>
+                                            <option value="SPA &amp; Beauty Tonus, ул. Гагарина, 36">SPA &amp; Beauty Tonus — ул. Гагарина, 36</option>
+                                        </select>
+                                    </div>
+                                    <p class="a-form__err" data-sheet-error hidden></p>
+                                    <button class="a-btn a-btn--primary a-btn--block a-btn--lg" type="submit" data-sheet-submit>Отправить заявку</button>
+                                    <p class="a-form__fine">Нажимая кнопку, вы соглашаетесь на обработку персональных данных. Демо-режим: заявка сохраняется в базе макета.</p>
+                                </form>
+                            </div>
+
+                            <div class="a-sheet__success" data-sheet-success hidden>
+                                <span class="a-success-ic"><svg class="ai ai--28"><use href="#ai-check"/></svg></span>
+                                <h3 class="a-sheet__title">Заявка отправлена!</h3>
+                                <p class="a-sheet__note a-sheet__note--center" data-sheet-success-text>Администратор свяжется с вами в течение 15 минут в часы работы клуба.</p>
+                                <div class="a-sheet__summary" data-sheet-success-card></div>
+                                <button class="a-btn a-btn--primary a-btn--block a-btn--lg" type="button" data-sheet-close>Отлично</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <p class="demo-hint">Нажимайте на элементы внутри телефона — экраны, фильтры и форма записи интерактивные.</p>
+    </div>
+</div>
+
+<script>
+/* GitHub Pages: статичное демо — эмулируем ответ api/booking.php, заявка сохраняется в localStorage */
+(function () {
+  var realFetch = window.fetch;
+  window.fetch = function (url, opts) {
+    if (String(url).indexOf('api/booking.php') !== -1) {
+      return new Promise(function (resolve) {
+        setTimeout(function () {
+          var id = 1000 + Math.floor(Math.random() * 9000);
+          resolve(new Response(JSON.stringify({ ok: true, id: id, message: 'Заявка принята. Администратор свяжется с вами в течение 15 минут в часы работы клуба.' }), { status: 201, headers: { 'Content-Type': 'application/json' } }));
+        }, 300);
+      });
+    }
+    return realFetch.apply(this, arguments);
+  };
+})();
+</script>
+<script src="assets/app.js?v=1798648950" defer></script>
+</body>
+</html>

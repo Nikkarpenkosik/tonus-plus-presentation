@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>«Тонус плюс» — сайт и мобильное приложение · презентация проекта</title>
+    <meta name="description" content="Презентация нового сайта и мобильного приложения фитнес-клуба «Тонус плюс» (Гомель): промо-ролик 60 секунд, экраны сайта, интерактивный прототип приложения, реальный прайс и расписание.">
+    <link rel="canonical" href="https://nikkarpenkosik.github.io/tonus-plus-presentation/">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:site_name" content="Тонус плюс — презентация проекта">
+    <meta property="og:title" content="«Тонус плюс» — сайт и мобильное приложение">
+    <meta property="og:description" content="Промо-ролик 60 секунд, экраны сайта и интерактивный прототип приложения фитнес-клуба «Тонус плюс».">
+    <meta property="og:url" content="https://nikkarpenkosik.github.io/tonus-plus-presentation/">
+    <meta property="og:image" content="https://nikkarpenkosik.github.io/tonus-plus-presentation/poster.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#0a0a0c">
+    <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+    <link rel="preload" href="assets/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/montserrat-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+    <style>
+        @font-face{font-family:"Manrope";font-style:normal;font-weight:400 800;font-display:swap;src:url("assets/fonts/manrope-cyrillic.woff2") format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+        @font-face{font-family:"Manrope";font-style:normal;font-weight:400 800;font-display:swap;src:url("assets/fonts/manrope-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+        @font-face{font-family:"Montserrat";font-style:normal;font-weight:500 800;font-display:swap;src:url("assets/fonts/montserrat-cyrillic.woff2") format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+        @font-face{font-family:"Montserrat";font-style:normal;font-weight:500 800;font-display:swap;src:url("assets/fonts/montserrat-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+        :root{
+            color-scheme:dark;
+            --bg:#0a0a0c; --bg2:#0c0c0f; --surface:#141417; --surface2:#1a1a1e;
+            --org:#f2682b; --org2:#ff8a4f; --org3:#ffb58d; --ink:#1b0d06;
+            --tx:#f4efe9; --tx2:#c8c2bb; --tx3:#9a948e; --tx4:#6f6a65;
+            --line:rgba(242,104,43,.28); --line-h:rgba(255,138,79,.8);
+            --card:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.012) 40%,rgba(255,255,255,0) 100%),#141417;
+            --shadow:inset 0 1px 0 rgba(255,255,255,.05),0 22px 48px -30px rgba(0,0,0,.95);
+            --glow:0 0 0 1px rgba(242,104,43,.14),0 0 42px -14px rgba(242,104,43,.55),0 24px 48px -28px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.06);
+            --disp:"Montserrat","Manrope",sans-serif; --body:"Manrope","Segoe UI",sans-serif;
+            --ease:cubic-bezier(.22,1,.36,1);
+        }
+        *{box-sizing:border-box;margin:0;padding:0}
+        html{scroll-behavior:smooth;scroll-padding-top:86px;-webkit-text-size-adjust:100%}
+        body{
+            background-color:var(--bg); color:var(--tx); font-family:var(--body); font-size:16px; line-height:1.65; letter-spacing:-.003em;
+            background-image:
+                radial-gradient(1100px 720px at 84% -6%,rgba(242,104,43,.14),transparent 62%),
+                radial-gradient(900px 640px at -8% 30%,rgba(132,132,148,.08),transparent 60%),
+                linear-gradient(180deg,#0c0c0f 0%,#0a0a0c 46%,#09090b 100%);
+            background-repeat:no-repeat; background-attachment:fixed;
+            overflow-x:hidden;
+        }
+        img,video{display:block;max-width:100%}
+        a{color:var(--org2);text-decoration:none}
+        a:hover{color:#fff}
+        ::selection{background:var(--org);color:var(--ink)}
+        .wrap{width:min(1180px,100% - 40px);margin:0 auto}
+
+        /* Topbar */
+        .topbar{position:sticky;top:0;z-index:50;background:rgba(10,10,12,.82);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);border-bottom:1px solid rgba(242,104,43,.22);transition:box-shadow .3s ease}
+        .topbar.is-scrolled{box-shadow:0 18px 40px -26px rgba(0,0,0,.95)}
+        .topbar__inner{height:70px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+        .brand{display:inline-flex;align-items:center;flex:none}
+        .brand img{width:156px;height:auto}
+        .nav{display:flex;align-items:center;gap:4px}
+        .nav a{padding:9px 14px;border-radius:999px;border:1px solid transparent;color:#c9c3bd;font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;transition:color .25s,background-color .25s,border-color .25s}
+        .nav a:hover{color:#fff;background:rgba(255,255,255,.055);border-color:rgba(255,255,255,.08)}
+        .topbar .btn{flex:none}
+
+        /* Buttons */
+        .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:10px 22px;border-radius:12px;border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.035);color:var(--tx);font-family:var(--body);font-size:14px;font-weight:700;letter-spacing:.01em;line-height:1.2;cursor:pointer;text-align:center;transition:transform .22s var(--ease),box-shadow .35s var(--ease),background-color .28s,border-color .28s,color .25s}
+        .btn:hover{color:#fff;border-color:var(--line-h);box-shadow:0 0 30px -12px rgba(242,104,43,.55);transform:translateY(-1px)}
+        .btn:active{transform:scale(.97)}
+        .btn svg{flex:none}
+        .btn--primary{background:linear-gradient(180deg,#ff8f54,#f2682b);border-color:rgba(255,200,165,.5);color:var(--ink);font-weight:800;box-shadow:0 14px 30px -16px rgba(242,104,43,.85),inset 0 1px 0 rgba(255,255,255,.28)}
+        .btn--primary:hover{color:var(--ink);background:linear-gradient(180deg,#ff9a63,#f4702f);border-color:rgba(255,214,188,.8);box-shadow:0 0 34px -8px rgba(242,104,43,.62),0 16px 30px -16px rgba(242,104,43,.8),inset 0 1px 0 rgba(255,255,255,.32)}
+        .btn--ghost{background:rgba(255,255,255,.03)}
+        .btn--sm{min-height:42px;padding:8px 18px;border-radius:10px;font-size:12.5px}
+        .btn--lg{min-height:54px;padding:14px 26px;font-size:15px}
+
+        .kicker{display:inline-flex;align-items:center;gap:12px;color:var(--org2);font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;line-height:1.4}
+        .kicker::before{content:"";width:38px;height:2px;border-radius:2px;background:var(--org2);flex:none}
+        .note{color:var(--tx4);font-size:12.5px;line-height:1.65}
+
+        /* Hero */
+        .hero{position:relative;padding:72px 0 78px;overflow:hidden}
+        .hero::before{content:"";position:absolute;left:50%;top:-260px;width:1100px;height:760px;margin-left:-200px;background:radial-gradient(closest-side,rgba(242,104,43,.2),rgba(242,104,43,.05) 55%,transparent 100%);filter:blur(10px);pointer-events:none}
+        .hero__grid{position:relative;display:grid;grid-template-columns:1.02fr .98fr;gap:46px;align-items:center}
+        .hero h1{margin:20px 0 20px;font-family:var(--disp);font-size:clamp(2.3rem,4.2vw,3.65rem);font-weight:800;line-height:1.02;letter-spacing:-.04em;text-transform:uppercase}
+        .hero h1 span{display:block;color:var(--org2)}
+        .hero__lead{max-width:53ch;color:var(--tx2);font-size:16.5px;line-height:1.7}
+        .hero__lead b{color:var(--tx);font-weight:700}
+        .hero__actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+        .hero__chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px;padding:0;list-style:none}
+        .hero__chips li{display:inline-flex;align-items:center;height:32px;padding:0 13px;border:1px solid rgba(242,104,43,.3);border-radius:999px;background:rgba(242,104,43,.06);color:var(--org3);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+
+        .hero__visual{position:relative;min-height:430px}
+        .mock-laptop{position:relative;width:92%;margin-left:0;filter:drop-shadow(0 46px 60px rgba(0,0,0,.65))}
+        .mock-laptop__screen{padding:10px 10px 12px;border-radius:20px 20px 8px 8px;background:linear-gradient(155deg,#303038 0%,#1a1a1f 38%,#0f0f12 100%);box-shadow:0 0 0 1px rgba(255,255,255,.08),0 0 90px -30px rgba(242,104,43,.4)}
+        .mock-laptop__screen img{width:100%;height:auto;border-radius:9px;border:0}
+        .mock-laptop__base{height:15px;margin:0 -5.5%;border-radius:2px 2px 16px 16px;background:linear-gradient(180deg,#45454e 0%,#26262c 26%,#141417 62%,#0b0b0d 100%);box-shadow:0 26px 40px -22px rgba(0,0,0,.85)}
+        .mock-laptop__base::before{content:"";display:block;width:15%;height:7px;margin:0 auto;border-radius:0 0 8px 8px;background:#0c0c0f}
+        .mock-phone{position:absolute;right:-10px;bottom:-26px;width:23.5%;min-width:118px;padding:7px;border-radius:28px;background:linear-gradient(150deg,#43434c 0%,#1c1c21 34%,#0d0d10 82%);box-shadow:0 46px 70px -26px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.1),0 0 70px -22px rgba(242,104,43,.5);animation:floatY 6s ease-in-out infinite}
+        .mock-phone img{width:100%;height:auto;border-radius:21px}
+        .float{position:absolute;z-index:3;display:flex;flex-direction:column;gap:2px;padding:10px 14px 11px;border:1px solid rgba(242,104,43,.42);border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02)),rgba(17,17,21,.92);box-shadow:0 22px 44px -22px rgba(0,0,0,.9),0 0 34px -18px rgba(242,104,43,.55);white-space:nowrap;animation:floatY 5.5s ease-in-out infinite}
+        .float span{color:var(--tx3);font-size:9px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+        .float b{color:var(--tx);font-family:var(--disp);font-size:13px;font-weight:700;letter-spacing:-.01em}
+        .float--a{left:-18px;top:-6px;animation-delay:-1.8s}
+        .float--b{left:-22px;bottom:14px}
+        .float--b b{color:var(--org2)}
+        @keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+
+        /* Sections */
+        .section{padding:82px 0;position:relative}
+        .section--tint{background:linear-gradient(180deg,rgba(255,255,255,.018),rgba(255,255,255,0) 30%,rgba(255,255,255,0) 70%,rgba(255,255,255,.018));border-top:1px solid rgba(255,255,255,.045);border-bottom:1px solid rgba(255,255,255,.045)}
+        .section-head{max-width:820px;margin-bottom:34px}
+        .section-head h2{margin:16px 0 14px;font-family:var(--disp);font-size:clamp(1.75rem,3vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.035em;text-transform:uppercase}
+        .section-head h2 span{color:var(--org2)}
+        .section-head p.sub{color:var(--tx2);font-size:15.5px;line-height:1.7;max-width:70ch}
+
+        /* Video */
+        .video-card{position:relative;max-width:1000px;margin:0 auto;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:#000;box-shadow:0 60px 120px -50px rgba(0,0,0,.95),0 0 90px -36px rgba(242,104,43,.42)}
+        .video-card video{width:100%;height:auto;aspect-ratio:16/9;background:#000}
+        .video-meta{max-width:1000px;margin:16px auto 0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 20px;color:var(--tx4);font-size:12.5px}
+        .video-meta a{display:inline-flex;align-items:center;gap:7px;color:var(--org2);font-weight:700}
+        .video-meta a:hover{color:#fff}
+
+        /* Shots */
+        .shots{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+        .shot{position:relative;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:20px;background:var(--card);box-shadow:var(--shadow);overflow:hidden;transition:border-color .4s var(--ease),box-shadow .4s var(--ease),transform .35s var(--ease)}
+        .shot:hover{border-color:var(--line-h);box-shadow:var(--glow);transform:translateY(-4px)}
+        .shot__media{display:block;position:relative;overflow:hidden;background:#0b0b0d}
+        .shot__media img{width:100%;height:auto;transition:transform .6s var(--ease)}
+        .shot:hover .shot__media img{transform:scale(1.025)}
+        .shot__body{padding:16px 20px 18px;display:flex;flex-direction:column;gap:5px}
+        .shot__tag{color:var(--org2);font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+        .shot__title{font-family:var(--disp);font-size:17px;font-weight:600;letter-spacing:-.02em;line-height:1.25;color:var(--tx)}
+        .shot__text{color:var(--tx3);font-size:13px;line-height:1.6}
+        .shot--7{grid-column:span 7}
+        .shot--5{grid-column:span 5}
+        .shot--6{grid-column:span 6}
+        .shot--mobile{padding:22px 22px 0;align-items:center;text-align:center;background:radial-gradient(90% 70% at 50% 0%,rgba(242,104,43,.17),transparent 60%),var(--card)}
+        .shot--mobile .mini-phone{width:min(216px,72%);padding:8px;border-radius:34px;background:linear-gradient(150deg,#43434c 0%,#1c1c21 34%,#0d0d10 82%);box-shadow:0 36px 60px -28px rgba(0,0,0,.92),0 0 0 1px rgba(255,255,255,.1),0 0 60px -24px rgba(242,104,43,.5);margin-bottom:20px}
+        .shot--mobile .mini-phone img{border-radius:26px;width:100%;height:auto}
+        .shot--mobile .shot__body{padding:0 6px 20px;align-items:center}
+
+        .checklist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 26px;margin:30px 0 0;padding:0;list-style:none}
+        .checklist li{display:flex;align-items:flex-start;gap:10px;color:var(--tx2);font-size:14px;line-height:1.55}
+        .checklist li svg{flex:none;margin-top:3px;color:var(--org2)}
+        .checklist li b{color:var(--tx);font-weight:700}
+        .section .note{margin-top:18px;max-width:82ch}
+
+        /* App */
+        .app-grid{display:grid;grid-template-columns:1fr .92fr;gap:52px;align-items:center}
+        .app-copy h2{margin:16px 0 16px;font-family:var(--disp);font-size:clamp(1.75rem,3vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.035em;text-transform:uppercase}
+        .app-copy h2 span{color:var(--org2)}
+        .app-copy p.sub{color:var(--tx2);font-size:15.5px;line-height:1.7;max-width:56ch}
+        .app-copy .checklist{grid-template-columns:minmax(0,1fr);margin-top:24px}
+        .app-copy .btn{margin-top:28px}
+        .phones{display:flex;align-items:flex-end;justify-content:center;position:relative;padding:10px 0 6px}
+        .phones::before{content:"";position:absolute;left:50%;top:50%;width:480px;height:480px;max-width:100%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(242,104,43,.22),rgba(242,104,43,.05) 55%,transparent 100%);pointer-events:none}
+        .dev{position:relative;padding:7px;border-radius:34px;background:linear-gradient(150deg,#42424a 0%,#1c1c21 34%,#0d0d10 82%);box-shadow:0 50px 80px -36px rgba(0,0,0,.95),0 0 0 1px rgba(255,255,255,.1),0 0 70px -26px rgba(242,104,43,.5);transition:transform .45s var(--ease),box-shadow .4s var(--ease)}
+        .dev img{width:100%;height:auto;border-radius:27px}
+        .dev--1{width:34%;z-index:3;transform:translateY(-8px)}
+        .dev--2{width:27%;z-index:1;margin-right:-6%;transform:rotate(-8deg) translateY(22px)}
+        .dev--3{width:27%;z-index:2;margin-left:-6%;transform:rotate(8deg) translateY(22px)}
+        .dev:hover{transform:translateY(-10px) scale(1.02);z-index:5;box-shadow:0 56px 90px -36px rgba(0,0,0,.95),0 0 0 1px rgba(255,138,79,.5),0 0 80px -24px rgba(242,104,43,.65)}
+        .dev--2:hover{transform:rotate(-8deg) translateY(12px) scale(1.03)}
+        .dev--3:hover{transform:rotate(8deg) translateY(12px) scale(1.03)}
+
+        /* Features */
+        .features{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+        .feature{display:flex;flex-direction:column;gap:10px;padding:22px 20px 20px;border:1px solid var(--line);border-radius:18px;background:var(--card);box-shadow:var(--shadow);transition:border-color .4s var(--ease),box-shadow .4s var(--ease),transform .32s var(--ease)}
+        .feature:hover{border-color:var(--line-h);box-shadow:var(--glow);transform:translateY(-3px)}
+        .feature__icon{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border:1px solid rgba(242,104,43,.34);border-radius:13px;background:rgba(242,104,43,.1);color:var(--org2);transition:background-color .3s,color .3s,border-color .3s,box-shadow .3s}
+        .feature:hover .feature__icon{background:var(--org);border-color:rgba(255,200,165,.55);color:var(--ink);box-shadow:0 10px 24px -12px rgba(242,104,43,.7)}
+        .feature h3{font-family:var(--disp);font-size:16.5px;font-weight:600;letter-spacing:-.02em;line-height:1.25;color:var(--tx)}
+        .feature p{color:var(--tx3);font-size:13.5px;line-height:1.62}
+
+        /* CTA */
+        .cta{padding:20px 0 86px}
+        .cta__band{position:relative;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:26px 40px;padding:42px 44px;border:1px solid var(--line);border-radius:26px;background:radial-gradient(80% 130% at 100% 0%,rgba(242,104,43,.2),transparent 55%),linear-gradient(135deg,#1a1715 0%,#121214 52%,#141213 100%);box-shadow:var(--shadow);overflow:hidden}
+        .cta__band::after{content:"";position:absolute;right:-90px;top:-110px;width:300px;height:300px;border:1px solid rgba(242,104,43,.22);border-radius:50%;background:radial-gradient(circle at 50% 50%,rgba(242,104,43,.2),transparent 62%);pointer-events:none}
+        .cta__text{position:relative;max-width:640px}
+        .cta__text h2{margin:14px 0 12px;font-family:var(--disp);font-size:clamp(1.6rem,2.8vw,2.25rem);font-weight:800;line-height:1.08;letter-spacing:-.03em;text-transform:uppercase}
+        .cta__text h2 span{color:var(--org2)}
+        .cta__text p{color:var(--tx2);font-size:14.5px;line-height:1.7}
+        .cta__actions{position:relative;display:flex;flex-wrap:wrap;gap:10px}
+
+        /* Footer */
+        .footer{border-top:1px solid rgba(242,104,43,.18);background:radial-gradient(900px 360px at 16% 0%,rgba(242,104,43,.08),transparent 62%),#08080a;padding:40px 0 34px}
+        .footer__grid{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:26px}
+        .footer__brand img{width:176px;height:auto;margin-bottom:14px}
+        .footer__brand p{max-width:46ch;color:var(--tx3);font-size:13px;line-height:1.7}
+        .footer__links{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;font-weight:600}
+        .footer__links a{color:var(--tx2)}
+        .footer__links a:hover{color:var(--org2)}
+        .footer__bottom{margin-top:26px;padding-top:18px;border-top:1px solid rgba(255,255,255,.07);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;color:var(--tx4);font-size:12px}
+
+        /* Reveal */
+        .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s var(--ease)}
+        .reveal.is-in{opacity:1;transform:none}
+        @media (prefers-reduced-motion:reduce){
+            html{scroll-behavior:auto}
+            .reveal{opacity:1;transform:none;transition:none}
+            .mock-phone,.float{animation:none}
+        }
+
+        /* Adaptive */
+        @media (max-width:1020px){
+            .nav a{padding:8px 10px;font-size:11px}
+            .hero__grid{gap:30px}
+            .features{grid-template-columns:repeat(2,minmax(0,1fr))}
+        }
+        @media (max-width:880px){
+            .nav{display:none}
+            .hero{padding:46px 0 56px}
+            .hero__grid{grid-template-columns:minmax(0,1fr);gap:44px}
+            .hero__visual{min-height:0;max-width:600px;margin:0 auto;width:100%}
+            .mock-phone{right:0;bottom:-20px}
+            .float--a{left:0}
+            .float--b{left:0;bottom:6px}
+            .app-grid{grid-template-columns:minmax(0,1fr);gap:40px}
+            .app-copy{order:2}
+            .phones{order:1;max-width:520px;margin:0 auto}
+            .shot--7,.shot--5,.shot--6{grid-column:span 12}
+            .shot--mobile{flex-direction:row;text-align:left;gap:20px;padding:22px}
+            .shot--mobile .mini-phone{width:160px;flex:none;margin-bottom:0}
+            .shot--mobile .shot__body{padding:0;align-items:flex-start}
+            .section{padding:62px 0}
+            .cta__band{padding:30px 24px;border-radius:22px}
+        }
+        @media (max-width:640px){
+            .wrap{width:min(1180px,100% - 28px)}
+            .topbar__inner{height:62px}
+            .brand img{width:128px}
+            .hero h1{font-size:clamp(1.9rem,9vw,2.5rem)}
+            .hero__lead{font-size:15px}
+            .hero__actions .btn{flex:1 1 100%}
+            .float{display:none}
+            .checklist{grid-template-columns:minmax(0,1fr)}
+            .features{grid-template-columns:minmax(0,1fr)}
+            .cta__actions .btn{flex:1 1 100%}
+            .section-head h2,.app-copy h2{font-size:clamp(1.5rem,7vw,1.95rem)}
+            .shot--mobile{flex-direction:column;text-align:center;align-items:center}
+            .shot--mobile .shot__body{align-items:center}
+            .footer__bottom{flex-direction:column}
+        }
+    </style>
+</head>
+<body>
+
+<header class="topbar" data-topbar>
+    <div class="wrap topbar__inner">
+        <a class="brand" href="#top" aria-label="Тонус плюс — наверх">
+            <img src="assets/img/logo-wide.png" width="225" height="65" alt="Тонус плюс">
+        </a>
+        <nav class="nav" aria-label="Разделы презентации">
+            <a href="#video">Ролик</a>
+            <a href="#screens">Сайт</a>
+            <a href="#app">Приложение</a>
+            <a href="#features">Что внутри</a>
+        </nav>
+        <a class="btn btn--primary btn--sm" href="#video">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5Z"/></svg>
+            Смотреть ролик
+        </a>
+    </div>
+</header>
+
+<main id="top">
+    <section class="hero">
+        <div class="wrap hero__grid">
+            <div class="hero__text">
+                <p class="kicker">Презентация проекта · «Тонус плюс», Гомель</p>
+                <h1>Сайт и приложение <span>«Тонус плюс»</span></h1>
+                <p class="hero__lead">Промо-презентация нового сайта и будущего мобильного приложения фитнес-клуба: тёмный графит, оранжевые акценты и <b>реальные данные</b> — прайс из Instagram, 13 тренеров, расписание, две локации, SPA и сауна.</p>
+                <div class="hero__actions">
+                    <a class="btn btn--primary btn--lg" href="#video">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5Z"/></svg>
+                        Смотреть ролик · 60 секунд
+                    </a>
+                    <a class="btn btn--ghost btn--lg" href="app/index.html">Открыть прототип приложения →</a>
+                </div>
+                <ul class="hero__chips">
+                    <li>60 секунд</li>
+                    <li>Full HD 1080p</li>
+                    <li>Сайт + приложение</li>
+                    <li>44 позиции прайса</li>
+                </ul>
+            </div>
+            <div class="hero__visual" aria-hidden="true">
+                <div class="float float--a"><span>Промо-ролик</span><b>60 секунд · 1080p</b></div>
+                <div class="mock-laptop">
+                    <div class="mock-laptop__screen"><img src="screens/site-01-glavnaya.jpg" alt=""></div>
+                    <div class="mock-laptop__base"></div>
+                </div>
+                <div class="mock-phone"><img src="screens/app-01-glavnaya.jpg" alt=""></div>
+                <div class="float float--b"><span>Внутри</span><b>13 тренеров · 2 локации</b></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section--tint" id="video">
+        <div class="wrap">
+            <div class="section-head reveal">
+                <p class="kicker">Промо-ролик</p>
+                <h2>60 секунд о сайте, <span>продажах и приложении</span></h2>
+                <p class="sub">Динамичная презентация: хук, пролёт по экранам сайта, выгоды для бизнеса, анонс мобильного приложения и призыв к действию. Закадровый голос, музыка и графика — в фирменном стиле клуба.</p>
+            </div>
+            <div class="video-card reveal">
+                <video controls preload="metadata" poster="poster.jpg" playsinline>
+                    <source src="video/promo-web.mp4" type="video/mp4">
+                    Ваш браузер не поддерживает встроенное видео — <a href="video/promo-web.mp4" download>скачайте ролик</a>.
+                </video>
+            </div>
+            <div class="video-meta reveal">
+                <span>1920×1080 · 30 fps · H.264 + AAC · закадровый голос и музыка</span>
+                <a href="video/promo-web.mp4" download>Скачать ролик (MP4, 11 МБ) ↓</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="screens">
+        <div class="wrap">
+            <div class="section-head reveal">
+                <p class="kicker">Сайт клуба</p>
+                <h2>Главная, абонементы, <span>расписание и тренеры</span></h2>
+                <p class="sub">Тёмная графитовая эстетика, тонкие оранжевые рамки, которые мягко подсвечиваются при наведении, и структура, которая ведёт посетителя к заявке. Все цены, услуги и тренеры — настоящие.</p>
+            </div>
+            <div class="shots">
+                <figure class="shot shot--7 reveal">
+                    <a class="shot__media" href="screens/site-01-glavnaya.jpg" target="_blank" rel="noopener" aria-label="Открыть скриншот главной страницы">
+                        <img src="screens/site-01-glavnaya.jpg" width="1440" height="900" loading="lazy" alt="Главная страница сайта «Тонус плюс»">
+                    </a>
+                    <figcaption class="shot__body">
+                        <span class="shot__tag">01 · Главная</span>
+                        <span class="shot__title">«Будьте в Тонусе!» с оффером TEST DRIVE за 20 BYN</span>
+                        <span class="shot__text">Первый экран с реальным предложением, 4 акции клуба, 6 направлений с ценами, две локации, приложение MoBiFitness и последние новости.</span>
+                    </figcaption>
+                </figure>
+
+                <figure class="shot shot--5 shot--mobile reveal">
+                    <div class="mini-phone"><img src="screens/site-04-mobilnaya-versiya.jpg" width="780" height="1688" loading="lazy" alt="Мобильная версия сайта"></div>
+                    <figcaption class="shot__body">
+                        <span class="shot__tag">04 · Смартфон</span>
+                        <span class="shot__title">Мобильная версия 320–1440 px</span>
+                        <span class="shot__text">Тот же дизайн и сценарий: крупные кнопки, читаемые цены, меню-шторка.</span>
+                    </figcaption>
+                </figure>
+
+                <figure class="shot shot--6 reveal">
+                    <a class="shot__media" href="screens/site-02-abonementy.jpg" target="_blank" rel="noopener" aria-label="Открыть скриншот страницы абонементов">
+                        <img src="screens/site-02-abonementy.jpg" width="1440" height="900" loading="lazy" alt="Страница «Абонементы и цены»">
+                    </a>
+                    <figcaption class="shot__body">
+                        <span class="shot__tag">02 · Абонементы и цены</span>
+                        <span class="shot__title">44 позиции прайса с фильтрами и заявкой</span>
+                        <span class="shot__text">Любая локация / пр. Октября, 41 / SPA &amp; Beauty Tonus: пакеты посещений, безлимиты, FITNESS LUNCH, YOUNG, UNLIM, доп. услуги, массаж, солярий и сауна.</span>
+                    </figcaption>
+                </figure>
+
+                <figure class="shot shot--6 reveal">
+                    <a class="shot__media" href="screens/site-03-raspisanie.jpg" target="_blank" rel="noopener" aria-label="Открыть скриншот расписания">
+                        <img src="screens/site-03-raspisanie.jpg" width="1440" height="900" loading="lazy" alt="Страница «Расписание занятий»">
+                    </a>
+                    <figcaption class="shot__body">
+                        <span class="shot__tag">03 · Расписание</span>
+                        <span class="shot__title">Йога, пилатес, Jumping, TRX и силовые — 7 дней</span>
+                        <span class="shot__text">Реальные тренеры и залы, переключение дней, запись на занятие в один клик с подтверждением заявки.</span>
+                    </figcaption>
+                </figure>
+            </div>
+
+            <ul class="checklist reveal">
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Главная:</b> оффер TEST DRIVE 20 BYN, акции, 6 направлений, локации, новости</span></li>
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Абонементы:</b> фильтры, 44 позиции прайса, заявка в один клик</span></li>
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Расписание:</b> 7 дней, реальные тренеры и залы, запись на занятие</span></li>
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Тренеры:</b> 13 карточек с реальными фото и специализацией</span></li>
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Контакты:</b> две локации, телефоны, карта, Instagram, приложение, ЕРИП</span></li>
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Технически:</b> адаптив 320–1440, SEO и микроразметка, быстрый запуск</span></li>
+            </ul>
+            <p class="note reveal">Живое демо сайта работает на PHP + MariaDB: фильтры, модальное окно записи и сохранение заявок в базе. Покажу на созвоне или разверну на вашем хостинге.</p>
+        </div>
+    </section>
+
+    <section class="section section--tint" id="app">
+        <div class="wrap app-grid">
+            <div class="app-copy reveal">
+                <p class="kicker">Мобильное приложение</p>
+                <h2>Клуб всегда <span>с собой</span></h2>
+                <p class="sub">Интерактивный прототип в том же стиле, что и сайт. Нажимайте на экран — всё работает: записывайтесь на занятия, оформляйте абонементы, смотрите SPA-прайс и клубную карту.</p>
+                <ul class="checklist">
+                    <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Расписание и запись</b> — 7 дней, реальные тренеры и залы</span></li>
+                    <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Абонементы</b> — переключатель локаций, фильтры и цены клуба</span></li>
+                    <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>SPA &amp; Beauty Tonus</b> — массаж, солярий, сауна</span></li>
+                    <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Профиль</b> — клубная карта с QR, «Мои записи», push-уведомления</span></li>
+                </ul>
+                <a class="btn btn--primary btn--lg" href="app/index.html">Открыть интерактивный прототип →</a>
+                <p class="note" style="margin-top:16px">Работает прямо в браузере — на телефоне и компьютере, без установки. В онлайн-демо заявка сохраняется в браузере; в полной версии — в базе клуба.</p>
+            </div>
+            <div class="phones reveal" aria-hidden="true">
+                <div class="dev dev--2"><img src="screens/app-03-abonementy.jpg" width="780" height="1688" loading="lazy" alt=""></div>
+                <div class="dev dev--1"><img src="screens/app-01-glavnaya.jpg" width="780" height="1688" loading="lazy" alt=""></div>
+                <div class="dev dev--3"><img src="screens/app-05-profil.jpg" width="780" height="1688" loading="lazy" alt=""></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="features">
+        <div class="wrap">
+            <div class="section-head reveal">
+                <p class="kicker">Что внутри</p>
+                <h2>Не просто картинка — <span>рабочий продукт</span></h2>
+                <p class="sub">Всё наполнено реальными данными клуба из Instagram и готово к запуску: от каталога абонементов до прототипа приложения и промо-ролика.</p>
+            </div>
+            <div class="features">
+                <article class="feature reveal">
+                    <span class="feature__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg></span>
+                    <h3>Сайт из 6 разделов</h3>
+                    <p>Главная, абонементы, расписание, тренеры, новости, контакты — в единой тёмной графитовой стилистике с оранжевыми акцентами.</p>
+                </article>
+                <article class="feature reveal">
+                    <span class="feature__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg></span>
+                    <h3>Каталог прайса</h3>
+                    <p>44 позиции из официального прайса клуба: пакеты, безлимиты, спецпредложения, UNLIM, SPA, солярий и сауна. Фильтры и оформление заявки.</p>
+                </article>
+                <article class="feature reveal">
+                    <span class="feature__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></svg></span>
+                    <h3>Расписание и запись</h3>
+                    <p>Йога, пилатес, стретчинг, Step, Jumping, TRX, Fitness Mix и силовые. 7 дней, реальные тренеры и залы, запись на занятие.</p>
+                </article>
+                <article class="feature reveal">
+                    <span class="feature__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
+                    <h3>13 тренеров клуба</h3>
+                    <p>Реальные карточки с фото, образованием, специализацией и стажем от 5 до 30 лет — от силового тренинга и бокса до йоги и пилатеса.</p>
+                </article>
+                <article class="feature reveal">
+                    <span class="feature__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></span>
+                    <h3>Прототип приложения</h3>
+                    <p>5 интерактивных экранов: главная, расписание, абонементы, SPA, профиль. Работает в браузере и повторяет дизайн сайта.</p>
+                </article>
+                <article class="feature reveal">
+                    <span class="feature__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg></span>
+                    <h3>Клубная карта и push</h3>
+                    <p>QR-код карты в профиле, раздел «Мои записи и заявки», переключатели push-уведомлений и напоминаний о тренировках.</p>
+                </article>
+                <article class="feature reveal">
+                    <span class="feature__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.5v15l13-7.5Z"/></svg></span>
+                    <h3>Промо-ролик 60 секунд</h3>
+                    <p>Готовое видео для сайта и соцсетей: 1080p, закадровый голос, музыка и графика. Отдельная лёгкая версия для веба — 11 МБ.</p>
+                </article>
+                <article class="feature reveal">
+                    <span class="feature__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
+                    <h3>Контент из Instagram</h3>
+                    <p>Цены, услуги, акции, контакты, два адреса и телефона, оплата через ЕРИП и MoBiFitness — всё перенесено из открытых источников бренда.</p>
+                </article>
+            </div>
+            <p class="note reveal" style="margin-top:22px">Цены и данные актуальны на декабрь 2026 года. Сетка расписания — демонстрационная (направления, залы и тренеры реальные), новости — пересказ публикаций клуба. Реальное приложение клуба — MoBiFitness.</p>
+        </div>
+    </section>
+
+    <section class="cta" id="contact">
+        <div class="wrap">
+            <div class="cta__band reveal">
+                <div class="cta__text">
+                    <p class="kicker">Следующий шаг</p>
+                    <h2>Хотите такой же проект <span>для своего бизнеса?</span></h2>
+                    <p>Покажу живое демо сайта с формой записи и админкой, подберу формат под вашу задачу и рассчитаю сроки и стоимость. Исходники и материалы презентации — в репозитории проекта.</p>
+                </div>
+                <div class="cta__actions">
+                    <a class="btn btn--primary btn--lg" href="https://github.com/Nikkarpenkosik" target="_blank" rel="noopener">Написать автору проекта ↗</a>
+                    <a class="btn btn--ghost btn--lg" href="https://github.com/Nikkarpenkosik/tonus-plus-presentation" target="_blank" rel="noopener">Репозиторий на GitHub</a>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="wrap">
+        <div class="footer__grid">
+            <div class="footer__brand">
+                <img src="assets/img/logo-wide.png" width="225" height="65" alt="Тонус плюс" loading="lazy">
+                <p>Презентационный макет сайта и мобильного приложения фитнес-клуба «Тонус плюс», Гомель: ул. Гагарина, 36 и пр. Октября, 41 (NEW GYM).</p>
+            </div>
+            <nav class="footer__links" aria-label="Ссылки презентации">
+                <a href="#video">Ролик</a>
+                <a href="#screens">Сайт</a>
+                <a href="#app">Приложение</a>
+                <a href="#features">Что внутри</a>
+                <a href="app/index.html">Прототип приложения</a>
+                <a href="PRESENTATION.md">Описание проекта</a>
+            </nav>
+        </div>
+        <div class="footer__bottom">
+            <span>© 2026 «Тонус плюс» · презентационный макет. Реальные данные бренда — из открытых источников @tonus_plus.</span>
+            <span>Сделано с вниманием к деталям: графит, оранжевый, 60 fps внимания.</span>
+        </div>
+    </div>
+</footer>
+
+<script>
+(function () {
+    'use strict';
+    var bar = document.querySelector('[data-topbar]');
+    function onScroll() { if (bar) { bar.classList.toggle('is-scrolled', window.scrollY > 8); } }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    var els = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+    if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
+        }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
+        els.forEach(function (el) { io.observe(el); });
+    } else {
+        els.forEach(function (el) { el.classList.add('is-in'); });
+    }
+})();
+</script>
+</body>
+</html>
