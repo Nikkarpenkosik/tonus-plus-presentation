@@ -16,6 +16,13 @@
 | `app/` | Интерактивный прототип приложения (статическая версия для GitHub Pages) |
 | `PRESENTATION.md` | Подробное описание проекта, данных из Instagram и изменений |
 
+## Материалы для письма клиенту
+
+- Письмо-презентация (PDF, 2 страницы: текст + скриншоты + QR): [tonus-plus-letter.pdf](https://github.com/Nikkarpenkosik/tonus-plus-presentation/releases/download/v1.0/tonus-plus-letter.pdf)
+- Архив для отправки (PDF, DOCX, TXT письма, 9 скриншотов, ролик, README): [tonus-plus-pismo-i-skriny.zip](https://github.com/Nikkarpenkosik/tonus-plus-presentation/releases/download/v1.0/tonus-plus-pismo-i-skriny.zip)
+- Промо-ролик 60 секунд (MP4, 1080p): [лёгкая версия 11 МБ](https://github.com/Nikkarpenkosik/tonus-plus-presentation/releases/download/v1.0/tonus-plus-promo-1080p-web.mp4) · [полная версия 20 МБ](https://github.com/Nikkarpenkosik/tonus-plus-presentation/releases/download/v1.0/tonus-plus-promo-1080p.mp4)
+- Все файлы релиза: [releases/tag/v1.0](https://github.com/Nikkarpenkosik/tonus-plus-presentation/releases/tag/v1.0)
+
 ## О проекте
 
 - **Сайт** — тёмный графит + оранжевые акценты, тонкие оранжевые рамки с мягким свечением при наведении. Главная с оффером TEST DRIVE за 20 BYN, каталог из 44 позиций прайса с фильтрами и заявкой, расписание на 7 дней с записью, 13 тренеров с реальными фото, контакты двух локаций.
